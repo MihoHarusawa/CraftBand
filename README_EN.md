@@ -183,6 +183,7 @@ echo Exit code: %ERRORLEVEL%
 # Documentation
 * Command-line / headless specification (English) … [doc/cli-spec_EN.md](doc/cli-spec_EN.md)
 * コマンドライン・ヘッドレス実行仕様（日本語） … [doc/cli-spec.md](doc/cli-spec.md)
+* WebTools (Web app on the official website, Japanese) … [WordPress/api_specification.md](WordPress/api_specification.md)
 
 
 # Usage

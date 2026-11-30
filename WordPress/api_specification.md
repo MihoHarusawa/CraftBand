@@ -180,9 +180,111 @@ console.log(result);
 
 ## 4. 第2部：色と模様のシミュレーション系ツール仕様 (Color & Pattern Simulation Family)
 
-本セクションでは、色と模様のシミュレーション系ツール群における外部連携API仕様を整理します。共通の `cb_` プレフィックスおよび配色スロット命名（`cb_colorA`, `cb_colorB`, ...）を統一しています。
+本セクションでは、色と模様のシミュレーション系ツール群および共通色選択パーツ群（WordPress外静的ページ `nowp-pages`）における外部連携API仕様を定義します。共通の `cb_` プレフィックスおよび配色スロット命名（`cb_colorA`, `cb_colorB`, ...）を統一しています。
 
-- **square-color** : [square-color.md](./square-color/square-color.md) — 縦横編み配色・模様シミュレーター（`cb_model=square-color`, `cb_v`, `cb_h`, `cb_updown`, `cb_updown_name`, `cb_colorA`〜`cb_colorG`, `cb_colorA_name`〜`cb_colorG_name`、`color-viewer.html` 連携対応）
-- **along-lines-calc** : ライン沿い配色シミュレーター（`cb_code`, `cb_colorA`, `cb_colorB`）
-- **cross-base-calc** : 十字ベース配色シミュレーター（`cb_code`, `cb_colorA`, `cb_colorB`）
-- **color-viewer** : [color-viewer.md](./nowp-pages/color-viewer.md) — 共通色見本帳／色選択パーツ（`cb_req_id`, `cb_slot`, `cb_file_url`）
+※ 第1部（サイズ計算系）と異なり、本ファミリーはビジュアル描画・配色操作・外部パーツとの双方向連携を主目的としており、Single-Shot JSON の DOM 書き出しは行っていません。
+
+---
+
+### 4.1 ツール一覧と特性比較マトリクス
+
+| ツール名 | 種別・配置 | 構造・シミュレーション対象 | 色数・パレット | 永続化・外部連携 | 主なパラメータ |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [square-color](./square-color/square-color.md) | WPカスタムHTML | 任意サイズの縦横編み（`UpDown` 上下図 × 配色） | 7色（`A`〜`G`） | `localStorage`（パレット保存）<br>`color-viewer` 連携済み | `cb_model`, `cb_v`, `cb_h`, `cb_updown`, `cb_updown_name`, `cb_colorA`〜`G`, `cb_colorA_name`〜`G_name` |
+| [along-lines-calc](./along-lines-calc/along-lines-calc.md) | WPカスタムHTML | 2×2 平編みベース＋水平・垂直差しひも（レベル1、90°転置対応） | 2色（`A`, `B`） | `color-viewer` / `select-colors` 連携済み<br>タブ複製（URL引数引継） | `cb_code`, `cb_colorA`, `cb_colorB`, `cb_colorA_name`, `cb_colorB_name` |
+| [cross-base-calc](./cross-base-calc/cross-base-calc.md) | WPカスタムHTML | 2×2 平編みベース＋水平（レベル1）＋45°/135°斜め（レベル2、4×4単位） | 2色（`A`, `B`） | `color-viewer` / `select-colors` 連携済み<br>タブ複製（URL引数引継） | `cb_code`, `cb_colorA`, `cb_colorB`, `cb_colorA_name`, `cb_colorB_name` |
+| [color-viewer](./nowp-pages/color-viewer.md) | WP外静的ページ (`nowp-pages`) | 色見本帳ビュアー（`.XML`/`.CBMESH` 読込・保存）兼 1色選択パーツ | 可変（バンド一覧） | `localStorage`（色一覧共有）<br>4経路返却プロトコル | `cb_req_id`, `cb_slot`, `cb_file_url` |
+| [select-colors](./nowp-pages/select-colors.md) | WP外静的ページ (`nowp-pages`) | RGB 3D空間での二色ペア選択＋斜め格子プレビューパーツ | 2色ペア（`A`, `B`） | `localStorage`（`color-viewer` 参照）<br>4経路返却プロトコル | `cb_req_id`, `cb_slot` |
+
+---
+
+### 4.2 パラメータ対応マトリクス表
+
+| パラメータ名 | square-color | along-lines-calc | cross-base-calc | color-viewer | select-colors |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `cb_model` | `square-color`（省略可・不一致時スキップ） | × | × | × | × |
+| `cb_code` | × | ○（`BASE-OVERLAY`） | ○（`BASE-L1-L2`） | × | × |
+| `cb_v`, `cb_h` | ○（垂直・編み本数） | × | × | × | × |
+| `cb_updown`, `cb_updown_name` | ○（上下図・名称） | × | × | × | × |
+| `cb_colorA`, `cb_colorB` | ○（パレットA, B） | ○（色A, B） | ○（色A, B） | × | × |
+| `cb_colorC` 〜 `cb_colorG` | ○（パレットC〜G） | × | × | × | × |
+| `cb_colorA_name` 〜 `cb_colorG_name` | ○（色A〜G表示名） | ○（`cb_colorA_name`, `cb_colorB_name`） | ○（`cb_colorA_name`, `cb_colorB_name`） | × | × |
+| `cb_req_id` | 呼出時に発行 | 呼出時に発行 | 呼出時に発行 | ○（受信・返却） | ○（受信・返却） |
+| `cb_slot` | 呼出時に指定（`colorA`〜`G`） | 呼出時に指定（`colorA`/`colorB`/`AB`） | 呼出時に指定（`colorA`/`colorB`/`AB`） | ○（受信・返却） | ○（受信・返却） |
+| `cb_file_url` | × | × | × | ○（自動読込URL） | × |
+
+---
+
+### 4.3 配色パラメータおよび色選択パーツ連携の共通規約
+
+#### 1. HEXカラーパラメータの書式とフォールバック
+- `cb_colorA`, `cb_colorB`, ... には先頭 `#` の有無を問わず16進カラーコードを指定できます（URL上で `#` は `%23` へのエンコードが必要なため、**`#` を省略した `87CEEB` 形式**での受け渡しを推奨します）。
+- 不正な文字列が渡された場合は安全に無視され、各ツールの既定色（または `localStorage` 保存色）へフォールバックします。
+
+#### 2. 色選択パーツ（`color-viewer` / `select-colors`）との共通連携プロトコル
+WordPress上のツールから色選択パーツを別タブ／別ウィンドウ（または `iframe`）で呼び出す場合、以下の共通規約に従います：
+- **呼出し時パラメータ**: `cb_req_id`（リクエスト照合・重複排除用の一意ID）および `cb_slot`（対象スロット名：`colorA`〜`colorG`、`AB` 等）のいずれか1つ以上を付与することで、パーツ側が自動的に「色選択モード」で起動します。
+- **返却経路（同一オリジン 4経路同時送信）**: ブラウザ差異による通知欠落を防ぐため、確定／キャンセル時に以下の4経路すべてへ同一ペイロードを送信し、`window.close()` を試行します：
+  1. `window.opener.postMessage(message, window.location.origin)`
+  2. `window.parent.postMessage(message, window.location.origin)`
+  3. `BroadcastChannel("craftband_color_viewer_channel_v1")`
+  4. `localStorage` キー `craftband_color_viewer_bridge_event_v1`（`storage` イベント経由・受信後に削除）
+- **返却メッセージ種別（`type`）**:
+  - `COLOR_VIEWER_SELECT`（`color-viewer` からの1色選択：`color`, `name`, `productInfo`, `cb_req_id`, `cb_slot`, `sentAt`）
+  - `COLOR_VIEWER_SELECT_PAIR`（`select-colors` からの二色ペア確定：`colorA`/`nameA`/`productInfoA`, `colorB`/`nameB`/`productInfoB`, `cb_req_id`, `cb_slot`, `sentAt`）
+  - `COLOR_VIEWER_CANCEL`（キャンセル通知：`cb_req_id`, `cb_slot`, `sentAt`）
+
+---
+
+### 4.4 各ツールの固有API仕様
+
+#### 1. square-color（縦横編み配色・模様シミュレーター）
+- **URL**: `https://labo.com/CraftBand/sharing/square-color/`
+- **詳細仕様**: [square-color.md](./square-color/square-color.md)
+- **パラメータ仕様**:
+  - `cb_model`: `square-color`（省略可。他モデルの値が明示指定された場合は全APIパラメータをスキップ）。
+  - `cb_v`, `cb_h`: 垂直ひも本数（初期値 `19`）・編みひも本数（初期値 `12`）。1以上の整数、不正値は無視。
+  - `cb_updown`: `0`（編みひも表）・`1`（垂直ひも表）・`;`（行区切り、左下原点周期タイリング）による上下図文字列。非対象文字除去・空行除外・最短行揃えで正規化され、ドロップダウンに自動追加・選択される。
+  - `cb_updown_name`: 上下図の表示名。`cb_updown` 併用時は追加項目名・フッター名となり、省略時は正規化文字列（24文字超は末尾 `...` 省略）を使用。`cb_updown` 省略時のみ既存プリセット名と一致すれば選択。
+  - `cb_colorA` 〜 `cb_colorG` / `cb_colorA_name` 〜 `cb_colorG_name`: 7枠パレットのHEX色（`#RRGGBB` / `RRGGBB` / `#RGB`）および表示名。起動時はスロット `A` が垂直ひも、`B` が編みひも、`C` が現在色の初期値となる。
+- **永続化と優先順位**: `localStorage` キー `cb_square_color_palette_v1` にパレットA〜Gを保存。初期ロード優先順位は **API（URL引数） > `localStorage` > 初期値**。
+
+#### 2. along-lines-calc（縦横ベース模様シミュレーター）
+- **URL**: `https://labo.com/CraftBand/sharing/along-lines-calc/`
+- **詳細仕様**: [along-lines-calc.md](./along-lines-calc/along-lines-calc.md)
+- **パラメータ仕様**:
+  - `cb_code`: 2×2 単位の平編みベース＋水平・垂直差しひも（レベル1）を表す **`BASE-OVERLAY`** 形式（`A`/`B` 計8文字、大文字小文字不問、デフォルト `ABAB-AAAA`＝窓模様）。
+    - 前半4文字（`BASE`）: レベル0ベース `①②③④`（`①②`=水平、`③④`=垂直）。
+    - 後半4文字（`OVERLAY`）: レベル1差しひも `abcd`（`ab`=水平、`cd`=垂直）。
+  - `cb_colorA`: 色AのHEXコード（`#` 有無問わず3〜8桁16進数、デフォルト `#87CEEB`）。
+  - `cb_colorB`: 色BのHEXコード（`#` 有無問わず3〜8桁16進数、デフォルト `#ffffff`）。
+  - `cb_colorA_name`, `cb_colorB_name`: 色A・色Bの表示名（任意。省略時は `#RRGGBB` 表示）。
+- **備考**: 色選択モード切替（`ピッカー` / `色見本帳` / `二色合わせ`※保存10色以上時のみ表示）により `color-viewer` / `select-colors` と連携します。「タブを複製」ボタンは現在の `cb_code`, `cb_colorA`, `cb_colorB`（および色名設定時は `cb_colorA_name`, `cb_colorB_name`）をURL引数として新タブを開きます（ひも幅は初期値 `1/2` にリセット）。
+
+#### 3. cross-base-calc（クロスベース模様シミュレーター）
+- **URL**: `https://labo.com/CraftBand/sharing/cross-base-calc/`
+- **詳細仕様**: [cross-base-calc.md](./cross-base-calc/cross-base-calc.md)
+- **パラメータ仕様**:
+  - `cb_code`: 2×2 平編みベース＋水平差しひも（レベル1）＋45°/135°斜め差しひも（レベル2、4×4 単位）を表す **`BASE-L1-L2`** 形式（大文字小文字不問、デフォルト `BBAA-BB-AB`＝花模様）。
+    - 第1部（`BASE`・4文字）: レベル0ベース `①②③④`（`①②`=水平、`③④`=垂直）。
+    - 第2部（`L1`・2文字）: レベル1水平差しひも `ab`。
+    - 第3部（`L2`・2文字または4文字）: レベル2斜め差しひも `あいうえ`（`あい`=45度、`うえ`=135度）。2文字指定時（例: `AB`）は自動で4文字（`ABAB`）に展開。
+  - `cb_colorA`: 色AのHEXコード（`#` 有無問わず3〜8桁16進数、デフォルト `#87CEEB`）。
+  - `cb_colorB`: 色BのHEXコード（`#` 有無問わず3〜8桁16進数、デフォルト `#FFC0CB`）。
+  - `cb_colorA_name`, `cb_colorB_name`: 色A・色Bの表示名（任意。省略時は `#RRGGBB` 表示）。
+- **備考**: 色選択モード切替（`ピッカー` / `色見本帳` / `二色合わせ`※保存10色以上時のみ表示）により `color-viewer` / `select-colors` と連携します。「タブを複製」ボタンは現在の `cb_code`, `cb_colorA`, `cb_colorB`（および色名設定時は `cb_colorA_name`, `cb_colorB_name`）をURL引数として新タブを開きます（ひも幅は初期値 `l1=1/2`, `l2=1/4` にリセット）。
+
+#### 4. color-viewer（色見本帳ビュアー／共通色選択パーツ）
+- **URL**: `https://labo.com/CraftBand/nowp-pages/color-viewer.html`
+- **詳細仕様**: [color-viewer.md](./nowp-pages/color-viewer.md)
+- **パラメータ仕様**:
+  - `cb_req_id` / `cb_slot`: 呼出しリクエストID・対象スロット名。いずれか指定で「色選択モード」起動、両方未指定で「単体表示モード」起動。
+  - `cb_file_url`: 初期表示時に自動読込する `.XML` / `.CBMESH` ファイルのURL（`http:` / `https:` のみ許可、同一オリジンまたはCORS許可先）。
+- **ブラウザ永続化**: `craftband_color_viewer_colors_v1` ほか5キーで色一覧・バンド種類名・製品情報・ソート順を同一オリジン配下で共有。
+
+#### 5. select-colors（3D色合わせ／二色ペア選択パーツ）
+- **URL**: `https://labo.com/CraftBand/nowp-pages/select-colors.html`
+- **詳細仕様**: [select-colors.md](./nowp-pages/select-colors.md)
+- **パラメータ仕様**:
+  - `cb_req_id` / `cb_slot`: 呼出しリクエストID・対象スロット名（例: `AB`）。いずれか指定で「色選択モード」（確定ボタンで `COLOR_VIEWER_SELECT_PAIR` を4経路返却）、両方未指定で「単体表示モード」起動。
+- **データ依存**: 同一オリジン上の `color-viewer` が保存した `localStorage`（`craftband_color_viewer_colors_v1`, `craftband_color_viewer_band_name_v1`）を読み取って3D RGB空間に描画（`storage` イベントでリアルタイム同期）。

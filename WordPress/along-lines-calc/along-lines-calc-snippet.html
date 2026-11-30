@@ -1,10 +1,39 @@
+<!-- wp:html -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<div id="along-lines-calc-wrapper" class="along-lines-calc-wrapper">
 <style>
+    /* Scoped to WordPress container */
     .along-lines-calc-wrapper {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        max-width: 700px;
+        max-width: 700px; /* Slightly wider to accommodate Transpose button */
         margin: 20px auto;
+    }
+
+    .along-lines-calc-wrapper .color-mode-bar {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+        padding: 0 2px;
+        font-size: 0.72rem;
+        color: #777;
+    }
+
+    .along-lines-calc-wrapper .color-mode-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+        user-select: none;
+        margin: 0;
+    }
+
+    .along-lines-calc-wrapper .color-mode-option input[type="radio"] {
+        margin: 0;
+        cursor: pointer;
+        accent-color: #666;
     }
 
     #along-lines-calc-app {
@@ -34,7 +63,7 @@
     #along-lines-calc-app .palette-row {
         display: flex;
         gap: 10px;
-        align-items: center;
+        align-items: flex-start;
     }
 
     #along-lines-calc-app .color-swatch {
@@ -49,6 +78,19 @@
         font-weight: bold;
         font-size: 1.2rem;
         user-select: none;
+    }
+
+    #along-lines-calc-app .color-value-label {
+        font-size: 0.65rem;
+        color: #555;
+        font-family: monospace;
+        line-height: 1.2;
+        width: 56px;
+        max-width: 56px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     #along-lines-calc-app .code-row {
@@ -142,9 +184,29 @@
         max-width: 100%;
         outline: none;
     }
+
     #along-lines-calc-app .pattern-name-dropdown.unnamed {
         color: #999;
         font-weight: normal;
+    }
+
+    #along-lines-calc-app .cbs-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+        text-align: left;
+    }
+
+    #along-lines-calc-app .cbs-table th {
+        border: 1px solid #ccc;
+        padding: 4px;
+        white-space: nowrap;
+        background-color: #f1f1f1;
+    }
+
+    #along-lines-calc-app .cbs-table td {
+        border: 1px solid #ccc;
+        padding: 4px;
     }
 
     .along-lines-calc-wrapper #btnPdfDownload {
@@ -180,31 +242,36 @@
     }
 </style>
 
-<div id="along-lines-calc-wrapper" class="along-lines-calc-wrapper">
+<div class="color-mode-bar" role="radiogroup" aria-label="色選択方式">
+    <label class="color-mode-option"><input type="radio" name="cbColorMode" value="picker" checked> ピッカー</label>
+    <label class="color-mode-option"><input type="radio" name="cbColorMode" value="viewer"> 色見本帳</label>
+    <label class="color-mode-option" id="colorModePairLabel" style="display: none;"><input type="radio" name="cbColorMode" value="pair"> 二色合わせ</label>
+</div>
+
 <div id="along-lines-calc-app">
     <h2>縦横ベース模様シミュレーター</h2>
 
     <div class="control-section">
         <!-- Palette Select -->
-        <div class="palette-row" style="align-items: flex-start;">
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+        <div class="palette-row">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 56px;">
                 <div style="position: relative; width: 50px; height: 50px;">
                     <div id="swatchA" class="color-swatch" style="background-color: #87CEEB; position: absolute; top: 0; left: 0; margin: 0; width: 100%; height: 100%; box-sizing: border-box;">A</div>
-                    <input type="color" id="pickerA" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+                    <input type="color" id="pickerA" value="#87ceeb" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
                 </div>
-                <div id="valueA" style="font-size: 0.65rem; color: #555; font-family: monospace; line-height: 1;">#87CEEB</div>
+                <div id="valueA" class="color-value-label">#87CEEB</div>
             </div>
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 56px;">
                 <div style="position: relative; width: 50px; height: 50px;">
                     <div id="swatchB" class="color-swatch" style="background-color: #ffffff; position: absolute; top: 0; left: 0; margin: 0; width: 100%; height: 100%; box-sizing: border-box;">B</div>
-                    <input type="color" id="pickerB" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
+                    <input type="color" id="pickerB" value="#ffffff" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;">
                 </div>
-                <div id="valueB" style="font-size: 0.65rem; color: #555; font-family: monospace; line-height: 1;">#FFFFFF</div>
+                <div id="valueB" class="color-value-label">#FFFFFF</div>
             </div>
-            <span style="font-size:0.8rem; color:#666; margin-top: 15px;">← クリックで色変更</span>
+            <span id="colorHintText" style="font-size:0.8rem; color:#666; margin-top: 15px;">&#x2190;タップで色変更</span>
             <div style="margin-left: 10px; display: flex; gap: 5px; margin-top: 10px;">
-                <button id="btnSwapColors" class="util-btn">色交換</button>
-                <button id="btnSwapABCode" class="util-btn">AB交換</button>
+                <button type="button" id="btnSwapColors" class="util-btn">色交換</button>
+                <button type="button" id="btnSwapABCode" class="util-btn">AB交換</button>
             </div>
         </div>
 
@@ -220,7 +287,7 @@
                 </div>
                 <div id="hoverL0Only" class="util-btn" style="margin-top:5px; width:100%; font-size:0.6rem; padding: 2px 0; background:#fff; border:1px solid #ddd; height:20px; display:flex; align-items:center; justify-content:center;">レベル0のみ</div>
             </div>
-            
+
             <div style="display:flex; flex-direction:column; align-items:center;">
                 <div style="font-size: 0.7rem; margin-bottom: 2px;">&nbsp;</div>
                 <div class="toggle-group">
@@ -240,7 +307,7 @@
                         <span class="toggle-label">b</span><div class="toggle-btn" data-type="l1" data-idx="1"><span class="toggle-val">A</span></div>
                     </div>
                 </div>
-                <button class="width-btn" data-type="l1" style="margin-top:5px; width:100%; height:20px; padding:0;">1/2</button>
+                <button type="button" class="width-btn" data-type="l1" style="margin-top:5px; width:100%; height:20px; padding:0;">1/2</button>
             </div>
 
             <!-- cd (L2) -->
@@ -254,7 +321,7 @@
                         <span class="toggle-label">d</span><div class="toggle-btn" data-type="l2" data-idx="1"><span class="toggle-val">A</span></div>
                     </div>
                 </div>
-                <button class="width-btn" data-type="l2" style="margin-top:5px; width:100%; height:20px; padding:0;">1/2</button>
+                <button type="button" class="width-btn" data-type="l2" style="margin-top:5px; width:100%; height:20px; padding:0;">1/2</button>
             </div>
 
             <!-- 転置 -->
@@ -262,7 +329,7 @@
                 <div style="font-size: 0.7rem; margin-bottom: 2px;">&nbsp;</div>
                 <div class="toggle-group">
                     <span class="toggle-label" style="visibility:hidden;">-</span>
-                    <button id="btnTranspose" class="util-btn" style="height: 40px; padding: 0 15px; font-weight: bold; background: #e8f5e9; border-color: #a5d6a7; margin: 0;">転置(90度回転)</button>
+                    <button type="button" id="btnTranspose" class="util-btn" style="height: 40px; padding: 0 15px; font-weight: bold; background: #e8f5e9; border-color: #a5d6a7; margin: 0;">転置(90度回転)</button>
                 </div>
             </div>
         </div>
@@ -281,15 +348,14 @@
     </div>
 
     <div style="display:flex; justify-content:center; gap: 10px; margin-top: 15px;">
-        <button id="btnCraftBandOut" class="util-btn" style="padding: 8px 15px; background: #e3f2fd; border-color: #90caf9;">CraftBandSquareへの設定</button>
+        <button type="button" id="btnCraftBandOut" class="util-btn" style="padding: 8px 15px; background: #e3f2fd; border-color: #90caf9;">CraftBandSquareへの設定</button>
     </div>
     <div id="craftBandSquarePanel" class="info-panel" style="display:none; border: 1px solid #90caf9; margin-top: 10px; overflow-x: auto;"></div>
 </div>
 
 <div style="text-align:center; margin-top:20px; margin-bottom: 20px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-    <button id="btnPdfDownload">PDFでダウンロード</button>
-    <button id="btnDuplicateTab">タブを複製</button>
-</div>
+    <button type="button" id="btnPdfDownload">PDFでダウンロード</button>
+    <button type="button" id="btnDuplicateTab">タブを複製</button>
 </div>
 
 <script>
@@ -314,10 +380,18 @@
     const el = s => container.querySelector(s);
     const els = s => container.querySelectorAll(s);
 
-    // --- State ---
+    // --- Constants & State ---
+    const STORAGE_KEY_VIEWER_COLORS = 'craftband_color_viewer_colors_v1';
+    const STORAGE_KEY_BRIDGE_EVENT = 'craftband_color_viewer_bridge_event_v1';
+    const VIEWER_CHANNEL_NAME = 'craftband_color_viewer_channel_v1';
+    const PAIR_MIN_COLORS = 10;
+
     const state = {
         colorA: '#87CEEB',
         colorB: '#ffffff',
+        colorAName: '',
+        colorBName: '',
+        colorMode: 'picker', // 'picker' | 'viewer' | 'pair'
         code: {
             base: ['A', 'B', 'A', 'B'],
             l1: ['A', 'A'],
@@ -328,6 +402,52 @@
             l2: 0.5
         },
         isPreviewL0: false
+    };
+
+    let activeColorReqId = '';
+    const handledColorReqs = {};
+    let waitingViewerReturn = false;
+
+    const normalizePickerHex = (raw) => {
+        if (typeof raw !== 'string') return '#000000';
+        let s = raw.trim();
+        if (s.charAt(0) === '#') s = s.slice(1);
+        if (/^[0-9a-fA-F]{6}$/.test(s)) return '#' + s.toLowerCase();
+        if (/^[0-9a-fA-F]{3}$/.test(s)) {
+            return '#' + (s.charAt(0) + s.charAt(0) + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2)).toLowerCase();
+        }
+        return '#000000';
+    };
+
+    const normalizeExternalHex = (raw) => {
+        if (typeof raw !== 'string') return null;
+        let s = raw.trim();
+        if (s.charAt(0) === '#') s = s.slice(1);
+        if (/^[0-9a-fA-F]{6}$/.test(s)) return '#' + s.toUpperCase();
+        if (/^[0-9a-fA-F]{3}$/.test(s)) {
+            return '#' + (s.charAt(0) + s.charAt(0) + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2)).toUpperCase();
+        }
+        return null;
+    };
+
+    const getNowpPageUrl = (filename) => {
+        const proto = window.location.protocol;
+        const host = window.location.hostname;
+        const isLocal = proto === 'file:' ? true : (host === 'localhost' ? true : host === '127.0.0.1');
+        if (isLocal) {
+            return new URL('../nowp-pages/' + filename, window.location.href).toString();
+        }
+        return new URL('/CraftBand/nowp-pages/' + filename, window.location.origin).toString();
+    };
+
+    const getSavedViewerColorCount = () => {
+        try {
+            const raw = window.localStorage.getItem(STORAGE_KEY_VIEWER_COLORS);
+            if (!raw) return 0;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed.length;
+        } catch (e) {}
+        return 0;
     };
 
     // --- URL parameter parsing & initialization ---
@@ -356,13 +476,25 @@
         }
     }
 
-    let paramCode = urlParams.get('cb_code');
+    const paramAName = urlParams.get('cb_colorA_name');
+    if (paramAName) {
+        const trimmedA = paramAName.trim();
+        if (trimmedA !== '') state.colorAName = trimmedA;
+    }
+
+    const paramBName = urlParams.get('cb_colorB_name');
+    if (paramBName) {
+        const trimmedB = paramBName.trim();
+        if (trimmedB !== '') state.colorBName = trimmedB;
+    }
+
+    const paramCode = urlParams.get('cb_code');
     if (paramCode) {
         const parts = paramCode.toUpperCase().split('-');
         if (parts.length === 2) {
             const base = parts[0].split('');
             const overlay = parts[1].split('');
-            
+
             const isValid = (arr) => {
                 let ok = true;
                 arr.forEach(v => {
@@ -374,13 +506,13 @@
                 });
                 return ok;
             };
-            
+
             let valid = true;
             if (base.length !== 4) valid = false;
             if (overlay.length !== 4) valid = false;
             if (!isValid(base)) valid = false;
             if (!isValid(overlay)) valid = false;
-            
+
             if (valid) {
                 state.code.base = base;
                 state.code.l1 = [overlay[0], overlay[1]];
@@ -396,7 +528,7 @@
         { jp: "連窓(れんまど)", en: "Linked Window", codes: ["BBAB-AAAA"] }
     ];
 
-    // --- Logic ---
+    // --- Code Logic & Equivalence ---
     const getFullCodeString = obj => {
         if (!obj) return "";
         if (!obj.base) return "";
@@ -407,20 +539,19 @@
 
     const findMatches = () => {
         const curCode = state.code;
-        const curCodeStr = getFullCodeString(curCode);
 
         const permute = (codeObj, p, invert) => {
             const swap = v => (v === null ? null : (invert ? (v === 'A' ? 'B' : 'A') : v));
             const base = [
-                swap(codeObj.base[p[0]]), swap(codeObj.base[p[1]]), 
+                swap(codeObj.base[p[0]]), swap(codeObj.base[p[1]]),
                 swap(codeObj.base[p[2]]), swap(codeObj.base[p[3]])
             ];
             const oldOverlays = [
-                codeObj.l1[0], codeObj.l1[1], 
+                codeObj.l1[0], codeObj.l1[1],
                 codeObj.l2[0], codeObj.l2[1]
             ];
             const overlays = [
-                swap(oldOverlays[p[0]]), swap(oldOverlays[p[1]]), 
+                swap(oldOverlays[p[0]]), swap(oldOverlays[p[1]]),
                 swap(oldOverlays[p[2]]), swap(oldOverlays[p[3]])
             ];
             return {
@@ -447,7 +578,7 @@
 
         add(pOriginal, false, shiftCodes);
         add(pShift, false, shiftCodes);
-        
+
         add(pOriginal, true, invCodes);
         add(pShift, true, invCodes);
 
@@ -457,14 +588,61 @@
         add(pTrans1, true, transInvCodes);
         add(pTrans2, true, transInvCodes);
 
-        return { 
-            shiftCodes: [...shiftCodes].sort(), 
+        return {
+            shiftCodes: [...shiftCodes].sort(),
             invCodes: [...invCodes].sort(),
             transCodes: [...transCodes].sort(),
             transInvCodes: [...transInvCodes].sort()
         };
     };
 
+    const appendFormattedCode = (parent, tCodeStr, sCodeStr) => {
+        if (tCodeStr === sCodeStr) {
+            const b = document.createElement('b');
+            b.textContent = tCodeStr;
+            parent.appendChild(b);
+            return;
+        }
+        const t = tCodeStr.split('-'), s = sCodeStr.split('-');
+        if (t[0] === s[0]) {
+            const b = document.createElement('b');
+            b.textContent = t[0];
+            parent.appendChild(b);
+            parent.appendChild(document.createTextNode(`-${t[1]}`));
+            return;
+        }
+        parent.appendChild(document.createTextNode(tCodeStr));
+    };
+
+    const renderEquivPanel = (shiftArr, invArr, transArr, transInvArr, curCodeStr) => {
+        const containerEl = el('#equivCodes');
+        containerEl.textContent = '';
+
+        const appendGroup = (label, list) => {
+            if (list.length === 0) return false;
+            const div = document.createElement('div');
+            div.style.marginBottom = '5px';
+            const strong = document.createElement('strong');
+            strong.textContent = label;
+            div.appendChild(strong);
+            div.appendChild(document.createElement('br'));
+            for (let i = 0; i !== list.length; i++) {
+                if (i !== 0) div.appendChild(document.createTextNode(', '));
+                appendFormattedCode(div, list[i], curCodeStr);
+            }
+            containerEl.appendChild(div);
+            return true;
+        };
+
+        let hasAny = false;
+        if (appendGroup("同一模様(シフト):", shiftArr)) hasAny = true;
+        if (appendGroup("同一模様(色反転):", invArr)) hasAny = true;
+        if (appendGroup("同一模様(転置):", transArr)) hasAny = true;
+        if (appendGroup("同一模様(転置・色反転):", transInvArr)) hasAny = true;
+        el('#equivPanel').style.display = hasAny ? "block" : "none";
+    };
+
+    // --- Canvas Rendering ---
     const draw = () => {
         const canvas = el('#patternCanvas'), ctx = canvas.getContext('2d'), SIZE = 40, VW = 12, VH = 8;
         canvas.width = SIZE * VW; canvas.height = SIZE * VH + 50;
@@ -484,15 +662,15 @@
                     const w2 = SIZE * state.widths.l2;
 
                     if (!isVTop) {
-                        if (w1 !== 0) {
+                        if (Math.sign(w1) === 1) {
                             ctx.fillStyle = colors[state.code.l1[y % 2]];
-                            ctx.fillRect(x * SIZE, (VH - 1 - y) * SIZE + (SIZE - w1)/2, SIZE, w1);
+                            ctx.fillRect(x * SIZE, (VH - 1 - y) * SIZE + (SIZE - w1) / 2, SIZE, w1);
                         }
                     }
                     if (isVTop) {
-                        if (w2 !== 0) {
+                        if (Math.sign(w2) === 1) {
                             ctx.fillStyle = colors[state.code.l2[x % 2]];
-                            ctx.fillRect(x * SIZE + (SIZE - w2)/2, (VH - 1 - y) * SIZE, w2, SIZE);
+                            ctx.fillRect(x * SIZE + (SIZE - w2) / 2, (VH - 1 - y) * SIZE, w2, SIZE);
                         }
                     }
                 }
@@ -501,17 +679,20 @@
         ctx.restore();
 
         ctx.fillStyle = '#999'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
-        const now = new Date(); const timeStr = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getDate().toString().padStart(2,'0')} ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
-        ctx.fillText(timeStr, canvas.width - 5, canvas.height - 20); ctx.fillText('https://labo.com/CraftBand/sharing/along-lines-calc/', canvas.width - 5, canvas.height - 5);
+        const now = new Date();
+        const timeStr = `${now.getFullYear()}/${(now.getMonth() + 1).toString().padStart(2, '0')}/${now.getDate().toString().padStart(2, '0')} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        ctx.fillText(timeStr, canvas.width - 5, canvas.height - 20);
+        ctx.fillText('https://labo.com/CraftBand/sharing/along-lines-calc/', canvas.width - 5, canvas.height - 5);
+
         const { shiftCodes, invCodes, transCodes, transInvCodes } = findMatches();
         const curCodeStr = getFullCodeString(state.code);
-        
+
         const shiftSet = new Set(shiftCodes);
         const invSet = new Set(invCodes);
         const transSet = new Set(transCodes);
         const transInvSet = new Set(transInvCodes);
         let nameIndex = 'unnamed';
-        
+
         for (let i = 0; i !== PATTERNS_DB.length; i++) {
             const p = PATTERNS_DB[i];
             for (const code of p.codes) {
@@ -536,39 +717,27 @@
         } else {
             selectEl.classList.remove('unnamed');
         }
-        
+
         el('#currentCodeTag').textContent = `Code: ${curCodeStr}`;
-        
-        const formatCode = (tCodeStr, sCodeStr) => {
-            if (tCodeStr === sCodeStr) return `<b>${tCodeStr}</b>`;
-            const t = tCodeStr.split('-'), s = sCodeStr.split('-');
-            if (t[0] === s[0]) {
-                if (t[1] === s[1]) return `<b>${t[0]}-${t[1]}</b>`;
-                return `<b>${t[0]}</b>-${t[1]}`;
-            }
-            return tCodeStr;
-        };
 
         const shiftArr = [...shiftCodes];
         const invArr = invCodes.filter(c => !shiftSet.has(c));
-        const transArr = transCodes.filter(c => !shiftSet.has(c) && !invSet.has(c));
-        const transInvArr = transInvCodes.filter(c => !shiftSet.has(c) && !invSet.has(c) && !transSet.has(c));
+        const transArr = transCodes.filter(c => {
+            if (shiftSet.has(c)) return false;
+            if (invSet.has(c)) return false;
+            return true;
+        });
+        const transInvArr = transInvCodes.filter(c => {
+            if (shiftSet.has(c)) return false;
+            if (invSet.has(c)) return false;
+            if (transSet.has(c)) return false;
+            return true;
+        });
 
-        let html = ""; 
-        const wrap = (label, list) => {
-            if (list.length !== 0) return `<div style="margin-bottom: 5px;"><strong>${label}</strong><br>${list.map(c => formatCode(c, curCodeStr)).join(', ')}</div>`;
-            return "";
-        };
-        html += wrap("同一模様(シフト):", shiftArr); 
-        html += wrap("同一模様(色反転):", invArr);
-        html += wrap("同一模様(転置):", transArr);
-        html += wrap("同一模様(転置・色反転):", transInvArr);
-        el('#equivCodes').innerHTML = html; 
-
-        if (html !== "") el('#equivPanel').style.display = "block";
-        else el('#equivPanel').style.display = "none";
+        renderEquivPanel(shiftArr, invArr, transArr, transInvArr, curCodeStr);
     };
 
+    // --- UI Synchronization ---
     const updateToggles = () => {
         const getBaseName = (bArr) => {
             const b = bArr.join('');
@@ -583,13 +752,24 @@
             return '';
         };
         el('#baseNameLabel').textContent = getBaseName(state.code.base);
-        el('#swatchA').style.backgroundColor = state.colorA; el('#swatchB').style.backgroundColor = state.colorB;
-        if (el('#valueA')) el('#valueA').textContent = state.colorA.toUpperCase();
-        if (el('#valueB')) el('#valueB').textContent = state.colorB.toUpperCase();
+        el('#swatchA').style.backgroundColor = state.colorA;
+        el('#swatchB').style.backgroundColor = state.colorB;
+        if (el('#pickerA')) el('#pickerA').value = normalizePickerHex(state.colorA);
+        if (el('#pickerB')) el('#pickerB').value = normalizePickerHex(state.colorB);
+        if (el('#valueA')) {
+            const labelA = state.colorAName !== '' ? state.colorAName : state.colorA.toUpperCase();
+            el('#valueA').textContent = labelA;
+            el('#valueA').title = labelA;
+        }
+        if (el('#valueB')) {
+            const labelB = state.colorBName !== '' ? state.colorBName : state.colorB.toUpperCase();
+            el('#valueB').textContent = labelB;
+            el('#valueB').title = labelB;
+        }
         if (el('#craftBandSquarePanel')) el('#craftBandSquarePanel').style.display = 'none';
         els('.toggle-btn').forEach(btn => {
             const type = btn.getAttribute('data-type'), idx = parseInt(btn.getAttribute('data-idx')), valSpan = btn.querySelector('.toggle-val');
-            let val = state.code[type][idx];
+            const val = state.code[type][idx];
             valSpan.textContent = val;
             if (val === 'A') btn.style.background = state.colorA;
             else if (val === 'B') btn.style.background = state.colorB;
@@ -608,61 +788,262 @@
 
     const toggleChar = c => c === 'A' ? 'B' : 'A';
     els('.toggle-btn').forEach(btn => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
             const type = btn.getAttribute('data-type'), idx = parseInt(btn.getAttribute('data-idx'));
             state.code[type][idx] = toggleChar(state.code[type][idx]);
             updateToggles(); draw();
-        };
+        });
     });
 
-    el('#hoverL0Only').onmouseenter = () => { state.isPreviewL0 = true; draw(); };
-    el('#hoverL0Only').onmouseleave = () => { state.isPreviewL0 = false; draw(); };
+    el('#hoverL0Only').addEventListener('mouseenter', () => { state.isPreviewL0 = true; draw(); });
+    el('#hoverL0Only').addEventListener('mouseleave', () => { state.isPreviewL0 = false; draw(); });
 
-    el('#btnSwapColors').onclick = () => { 
+    el('#btnSwapColors').addEventListener('click', () => {
         const oldA = state.colorA;
         state.colorA = state.colorB;
         state.colorB = oldA;
-        updateToggles(); draw(); 
-    };
-    el('#btnSwapABCode').onclick = () => {
+        const oldAName = state.colorAName;
+        state.colorAName = state.colorBName;
+        state.colorBName = oldAName;
+        updateToggles(); draw();
+    });
+    el('#btnSwapABCode').addEventListener('click', () => {
         state.code.base = state.code.base.map(toggleChar);
         state.code.l1 = state.code.l1.map(toggleChar);
         state.code.l2 = state.code.l2.map(toggleChar);
         updateToggles(); draw();
-    };
+    });
 
-    el('#btnTranspose').onclick = () => {
+    el('#btnTranspose').addEventListener('click', () => {
         const oldBase = state.code.base;
         const oldL1 = state.code.l1;
         const oldL2 = state.code.l2;
-        
+
         state.code.base = [oldBase[3], oldBase[2], oldBase[0], oldBase[1]];
         state.code.l1 = [oldL2[1], oldL2[0]];
         state.code.l2 = [oldL1[0], oldL1[1]];
-        
+
         const oldW1 = state.widths.l1;
         state.widths.l1 = state.widths.l2;
         state.widths.l2 = oldW1;
 
         updateToggles(); draw();
-    };
+    });
 
     els('.width-btn[data-type]').forEach(btn => {
-        btn.onclick = () => {
+        btn.addEventListener('click', () => {
             const type = btn.getAttribute('data-type'), cur = state.widths[type];
             if (cur === 0.5) state.widths[type] = 0.333;
             else if (cur === 0.333) state.widths[type] = 0.25;
             else if (cur === 0.25) state.widths[type] = 0;
             else state.widths[type] = 0.5;
-            
+
             updateToggles(); draw();
-        };
+        });
     });
 
-    el('#pickerA').oninput = e => { state.colorA = e.target.value; updateToggles(); draw(); };
-    el('#pickerB').oninput = e => { state.colorB = e.target.value; updateToggles(); draw(); };
+    el('#pickerA').addEventListener('input', e => { state.colorA = e.target.value; state.colorAName = ''; updateToggles(); draw(); });
+    el('#pickerB').addEventListener('input', e => { state.colorB = e.target.value; state.colorBName = ''; updateToggles(); draw(); });
 
-    // Initialize dropdown
+    // --- Color Selection Mode & External Color Parts Bridge ---
+    const colorModeRadioName = 'cbColorMode_' + Math.random().toString(36).slice(2, 8);
+    const colorModeRadios = els('input[name="cbColorMode"]');
+    colorModeRadios.forEach(r => { r.name = colorModeRadioName; });
+
+    const applyColorModeUI = () => {
+        const isPicker = state.colorMode === 'picker';
+        const pickerAEl = el('#pickerA');
+        const pickerBEl = el('#pickerB');
+        if (pickerAEl) pickerAEl.style.display = isPicker ? 'block' : 'none';
+        if (pickerBEl) pickerBEl.style.display = isPicker ? 'block' : 'none';
+
+        const hintEl = el('#colorHintText');
+        if (hintEl) {
+            if (state.colorMode === 'viewer') {
+                hintEl.textContent = '\u2190タップで色見本帳';
+            } else if (state.colorMode === 'pair') {
+                hintEl.textContent = '\u2190タップで二色合わせ';
+            } else {
+                hintEl.textContent = '\u2190タップで色変更';
+            }
+        }
+
+        colorModeRadios.forEach(r => {
+            r.checked = (r.value === state.colorMode);
+        });
+    };
+
+    const setColorMode = (mode) => {
+        state.colorMode = mode;
+        applyColorModeUI();
+    };
+
+    const refreshPairModeAvailability = () => {
+        const count = getSavedViewerColorCount();
+        const canUsePair = Math.sign(count - PAIR_MIN_COLORS) !== -1;
+        const pairLabel = el('#colorModePairLabel');
+        if (pairLabel) {
+            pairLabel.style.display = canUsePair ? 'inline-flex' : 'none';
+        }
+        if (!canUsePair) {
+            if (state.colorMode === 'pair') {
+                setColorMode('picker');
+            }
+        }
+    };
+
+    colorModeRadios.forEach(r => {
+        r.addEventListener('change', () => {
+            if (r.checked) {
+                setColorMode(r.value);
+            }
+        });
+    });
+
+    const tryFocusMainWindow = () => {
+        try {
+            window.focus();
+        } catch (e) {}
+    };
+
+    const openExternalColorPart = (mode, slotKey) => {
+        const isPair = mode === 'pair';
+        const targetSlot = isPair ? 'AB' : ('color' + slotKey);
+        activeColorReqId = targetSlot + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const filename = isPair ? 'select-colors.html' : 'color-viewer.html';
+        const windowPrefix = isPair ? 'select-colors_' : 'color-viewer_';
+        const url = new URL(getNowpPageUrl(filename));
+        url.searchParams.set('cb_req_id', activeColorReqId);
+        url.searchParams.set('cb_slot', targetSlot);
+
+        if (!isPair) {
+            waitingViewerReturn = true;
+        }
+
+        const win = window.open(url.toString(), windowPrefix + activeColorReqId);
+        if (win) {
+            if (!win.closed) {
+                try {
+                    win.focus();
+                } catch (e) {}
+            }
+        }
+    };
+
+    const handleSwatchClick = (slotKey) => {
+        if (state.colorMode === 'viewer') {
+            openExternalColorPart('viewer', slotKey);
+        } else if (state.colorMode === 'pair') {
+            openExternalColorPart('pair', 'AB');
+        }
+    };
+
+    if (el('#swatchA')) el('#swatchA').addEventListener('click', () => handleSwatchClick('A'));
+    if (el('#swatchB')) el('#swatchB').addEventListener('click', () => handleSwatchClick('B'));
+
+    const handleColorPartMessage = (data) => {
+        if (!data) return;
+        if (typeof data !== 'object') return;
+
+        const isSingle = data.type === 'COLOR_VIEWER_SELECT';
+        const isPair = data.type === 'COLOR_VIEWER_SELECT_PAIR';
+        const isCancel = data.type === 'COLOR_VIEWER_CANCEL';
+        if (!isSingle) {
+            if (!isPair) {
+                if (!isCancel) return;
+            }
+        }
+
+        if (activeColorReqId === '') return;
+        const reqId = typeof data.cb_req_id === 'string' ? data.cb_req_id.trim() : '';
+        if (reqId !== activeColorReqId) return;
+
+        const dedupeKey = data.type + ':' + reqId;
+        if (handledColorReqs[dedupeKey]) return;
+        handledColorReqs[dedupeKey] = true;
+
+        if (isSingle) {
+            waitingViewerReturn = false;
+            const hex = normalizeExternalHex(data.color);
+            if (hex) {
+                const rawSlot = typeof data.cb_slot === 'string' ? data.cb_slot.trim() : '';
+                const nameVal = typeof data.name === 'string' ? data.name.trim() : '';
+                const isSlotB = rawSlot === 'colorB' ? true : (rawSlot === 'B' ? true : rawSlot === 'b');
+                if (isSlotB) {
+                    state.colorB = hex;
+                    state.colorBName = nameVal;
+                } else {
+                    state.colorA = hex;
+                    state.colorAName = nameVal;
+                }
+                updateToggles();
+                draw();
+            }
+            refreshPairModeAvailability();
+            tryFocusMainWindow();
+        } else if (isPair) {
+            let changed = false;
+            const hexA = normalizeExternalHex(data.colorA);
+            if (hexA) {
+                state.colorA = hexA;
+                state.colorAName = typeof data.nameA === 'string' ? data.nameA.trim() : '';
+                changed = true;
+            }
+            const hexB = normalizeExternalHex(data.colorB);
+            if (hexB) {
+                state.colorB = hexB;
+                state.colorBName = typeof data.nameB === 'string' ? data.nameB.trim() : '';
+                changed = true;
+            }
+            if (changed) {
+                updateToggles();
+                draw();
+            }
+            tryFocusMainWindow();
+        } else if (isCancel) {
+            if (waitingViewerReturn) {
+                waitingViewerReturn = false;
+                refreshPairModeAvailability();
+            }
+            tryFocusMainWindow();
+        }
+    };
+
+    window.addEventListener('message', (event) => {
+        const originOk = window.location.protocol === 'file:' ? true : (event.origin === window.location.origin);
+        if (!originOk) return;
+        handleColorPartMessage(event.data);
+    });
+
+    if (typeof window.BroadcastChannel !== 'undefined') {
+        try {
+            const viewerChannel = new window.BroadcastChannel(VIEWER_CHANNEL_NAME);
+            viewerChannel.addEventListener('message', (event) => {
+                handleColorPartMessage(event.data);
+            });
+        } catch (e) {}
+    }
+
+    window.addEventListener('storage', (event) => {
+        if (event.key !== STORAGE_KEY_BRIDGE_EVENT) return;
+        if (!event.newValue) return;
+        try {
+            const parsed = JSON.parse(event.newValue);
+            handleColorPartMessage(parsed);
+            try {
+                window.localStorage.removeItem(STORAGE_KEY_BRIDGE_EVENT);
+            } catch (e2) {}
+        } catch (e) {}
+    });
+
+    window.addEventListener('focus', () => {
+        if (waitingViewerReturn) {
+            waitingViewerReturn = false;
+            refreshPairModeAvailability();
+        }
+    });
+
+    // --- Pattern Dropdown Initialization ---
     const nameSelect = el('#patternNameSelect');
     PATTERNS_DB.forEach((p, i) => {
         const opt = document.createElement('option');
@@ -670,23 +1051,25 @@
         opt.textContent = `${p.jp}模様 / ${p.en} Pattern`;
         nameSelect.appendChild(opt);
     });
-    
+
     const unnamedOpt = document.createElement('option');
     unnamedOpt.value = 'unnamed';
-    unnamedOpt.textContent = '<名前募集中> / Unnamed';
+    unnamedOpt.textContent = '\u003C名前募集中\u003E / Unnamed';
     unnamedOpt.disabled = true;
     nameSelect.appendChild(unnamedOpt);
 
     nameSelect.addEventListener('change', (e) => {
         const val = e.target.value;
         if (val === 'unnamed') return;
-        
+
         const targetCodeStr = PATTERNS_DB[val].codes[0];
         const parts = targetCodeStr.split('-');
         if (parts.length === 2) {
             state.code.base = parts[0].split('');
             state.code.l1 = [parts[1][0], parts[1][1]];
             state.code.l2 = [parts[1][2], parts[1][3]];
+            state.widths.l1 = 0.5;
+            state.widths.l2 = 0.5;
             updateToggles();
             draw();
         }
@@ -696,112 +1079,128 @@
     const generateCraftBandOutput = () => {
         const c = state.code;
         const colors = { A: 'A色', B: 'B色' };
-        
+
         const b12 = c.base[0] + c.base[1];
         let txt12 = "";
         if (b12 === 'AA') txt12 = "全てA色";
         else if (b12 === 'BB') txt12 = "全てB色";
         else if (b12 === 'AB') txt12 = "ひも番号順に(下から上に) A,B,A,B...";
         else if (b12 === 'BA') txt12 = "ひも番号順に(下から上に) B,A,B,A...";
-        
+
         const b34 = c.base[2] + c.base[3];
         let txt34 = "";
         if (b34 === 'AA') txt34 = "全てA色";
         else if (b34 === 'BB') txt34 = "全てB色";
         else if (b34 === 'AB') txt34 = "ひも番号順に(左から右に) A,B,A,B...";
         else if (b34 === 'BA') txt34 = "ひも番号順に(左から右に) B,A,B,A...";
-        
-        const wBtn1 = el('.width-btn[data-type="l1"]').textContent;
-        const wBtn2 = el('.width-btn[data-type="l2"]').textContent;
+
+        const wBtn1El = el('.width-btn[data-type="l1"]');
+        const wBtn2El = el('.width-btn[data-type="l2"]');
+        const wBtn1 = wBtn1El ? wBtn1El.textContent : '';
+        const wBtn2 = wBtn2El ? wBtn2El.textContent : '';
 
         const records = [];
         let seq = 1;
-        const addRec = (face, angle, center, w, color, start, step, pos, memo) => {
-            records.push(`<tr><td style="border: 1px solid #ccc; padding: 4px;">${seq++}</td><td style="border: 1px solid #ccc; padding: 4px;">${face}</td><td style="border: 1px solid #ccc; padding: 4px;">${angle}</td><td style="border: 1px solid #ccc; padding: 4px;">${center}</td><td style="border: 1px solid #ccc; padding: 4px;">${w}</td><td style="border: 1px solid #ccc; padding: 4px;">${color}</td><td style="border: 1px solid #ccc; padding: 4px;">${start}</td><td style="border: 1px solid #ccc; padding: 4px;">${step}</td><td style="border: 1px solid #ccc; padding: 4px;">${pos}</td><td style="border: 1px solid #ccc; padding: 4px;">${memo}</td></tr>`);
+        const addIf = (wVal, face, angle, center, wText, color, start, step, pos, memo) => {
+            if (Math.sign(wVal) === 1) {
+                records.push([seq++, face, angle, center, wText, color, start, step, pos, memo]);
+            }
         };
 
         const l1str = c.l1.join('');
         if (l1str === 'AA') {
-            addRec('側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['A'], 1, 1, 'とも編み', 'ab');
+            addIf(state.widths.l1, '側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['A'], 1, 1, 'とも編み', 'ab');
         } else if (l1str === 'BB') {
-            addRec('側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['B'], 1, 1, 'とも編み', 'ab');
+            addIf(state.widths.l1, '側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['B'], 1, 1, 'とも編み', 'ab');
         } else if (l1str === 'AB') {
-            addRec('側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['A'], 1, 2, 'とも編み', 'a');
-            addRec('側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['B'], 2, 2, 'とも編み', 'b');
+            addIf(state.widths.l1, '側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['A'], 1, 2, 'とも編み', 'a');
+            addIf(state.widths.l1, '側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['B'], 2, 2, 'とも編み', 'b');
         } else if (l1str === 'BA') {
-            addRec('側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['B'], 1, 2, 'とも編み', 'a');
-            addRec('側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['A'], 2, 2, 'とも編み', 'b');
+            addIf(state.widths.l1, '側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['B'], 1, 2, 'とも編み', 'a');
+            addIf(state.widths.l1, '側面', '0度(水平・横)', 'ひも中央', wBtn1, colors['A'], 2, 2, 'とも編み', 'b');
         }
 
         const l2str = c.l2.join('');
         if (l2str === 'AA') {
-            addRec('側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['A'], 1, 1, 'とも編み', 'cd');
+            addIf(state.widths.l2, '側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['A'], 1, 1, 'とも編み', 'cd');
         } else if (l2str === 'BB') {
-            addRec('側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['B'], 1, 1, 'とも編み', 'cd');
+            addIf(state.widths.l2, '側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['B'], 1, 1, 'とも編み', 'cd');
         } else if (l2str === 'AB') {
-            addRec('側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['A'], 1, 2, 'とも編み', 'c');
-            addRec('側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['B'], 2, 2, 'とも編み', 'd');
+            addIf(state.widths.l2, '側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['A'], 1, 2, 'とも編み', 'c');
+            addIf(state.widths.l2, '側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['B'], 2, 2, 'とも編み', 'd');
         } else if (l2str === 'BA') {
-            addRec('側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['B'], 1, 2, 'とも編み', 'c');
-            addRec('側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['A'], 2, 2, 'とも編み', 'd');
+            addIf(state.widths.l2, '側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['B'], 1, 2, 'とも編み', 'c');
+            addIf(state.widths.l2, '側面', '90度(垂直・縦)', 'ひも中央', wBtn2, colors['A'], 2, 2, 'とも編み', 'd');
         }
 
-        const tableHtml = `
-            <table style="width:100%; border-collapse: collapse; font-size: 0.8rem; text-align: left;">
-                <thead>
-                    <tr style="background-color: #f1f1f1;">
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">番号</th>
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">配置面</th>
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">角度</th>
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">中心点</th>
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">何本幅</th>
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">色</th>
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">開始位置</th>
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">何本ごと</th>
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">差し位置</th>
-                        <th style="border: 1px solid #ccc; padding: 4px; white-space: nowrap;">メモ</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${records.join('')}
-                </tbody>
-            </table>
-        `;
+        const panel = el('#craftBandSquarePanel');
+        panel.textContent = '';
 
-        let html = `
-            <div style="margin-bottom: 15px;">
-                <strong>[側面と縁]のタブ</strong> (①②)<br>
-                ${b12} → 「${txt12}」
-            </div>
-            <div style="margin-bottom: 15px;">
-                <strong>[縦ひも]から[横ひも]に続くタブ</strong> (③④)<br>
-                ${b34} → 「${txt34}」
-            </div>
-            <div>
-                <strong>[差しひも]のタブ</strong><br>
-                ${tableHtml}
-            </div>
-        `;
-        
-        el('#craftBandSquarePanel').innerHTML = html;
-        el('#craftBandSquarePanel').style.display = 'block';
+        const makeTextSection = (title, suffix, codePair, desc) => {
+            const sec = document.createElement('div');
+            sec.style.marginBottom = '15px';
+            const st = document.createElement('strong');
+            st.textContent = title;
+            sec.appendChild(st);
+            sec.appendChild(document.createTextNode(' ' + suffix));
+            sec.appendChild(document.createElement('br'));
+            sec.appendChild(document.createTextNode(`${codePair} \u2192 「${desc}」`));
+            return sec;
+        };
+
+        panel.appendChild(makeTextSection('[側面と縁]のタブ', '(①②)', b12, txt12));
+        panel.appendChild(makeTextSection('[縦ひも]から[横ひも]に続くタブ', '(③④)', b34, txt34));
+
+        const tableSec = document.createElement('div');
+        const tableTitle = document.createElement('strong');
+        tableTitle.textContent = '[差しひも]のタブ';
+        tableSec.appendChild(tableTitle);
+        tableSec.appendChild(document.createElement('br'));
+
+        const table = document.createElement('table');
+        table.className = 'cbs-table';
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        const headers = ['番号', '配置面', '角度', '中心点', '何本幅', '色', '開始位置', '何本ごと', '差し位置', 'メモ'];
+        headers.forEach(h => {
+            const th = document.createElement('th');
+            th.textContent = h;
+            headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        records.forEach(rowVals => {
+            const tr = document.createElement('tr');
+            rowVals.forEach(v => {
+                const td = document.createElement('td');
+                td.textContent = String(v);
+                tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        tableSec.appendChild(table);
+        panel.appendChild(tableSec);
+        panel.style.display = 'block';
     };
 
-    el('#btnCraftBandOut').onclick = () => {
+    el('#btnCraftBandOut').addEventListener('click', () => {
         const panel = el('#craftBandSquarePanel');
         let shouldGen = false;
         if (panel.style.display === 'none') shouldGen = true;
-        if (panel.innerHTML.trim() === '') shouldGen = true;
+        if (panel.textContent.trim() === '') shouldGen = true;
 
         if (shouldGen) {
             generateCraftBandOutput();
         } else {
             panel.style.display = 'none';
         }
-    };
+    });
 
     // --- PDF Download ---
-    el('#btnPdfDownload').onclick = async () => {
+    el('#btnPdfDownload').addEventListener('click', async () => {
         try {
             let libsReady = false;
             if (window.html2canvas) {
@@ -818,47 +1217,56 @@
             const target = el('#along-lines-calc-app');
             const canvas = await window.html2canvas(target, { scale: 2, backgroundColor: '#ffffff' });
             const imgData = canvas.toDataURL('image/jpeg', 0.95);
-            
+
             const pdf = new window.jspdf.jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
             const pdfWidth = 210;
             const pageHeight = 297;
             const margin = 10;
             const maxImgW = pdfWidth - margin * 2;
             const maxImgH = pageHeight - margin * 2;
-            
+
             let imgW = maxImgW;
             let imgH = (canvas.height * imgW) / canvas.width;
-            
+
             const diffH = imgH - maxImgH;
             if (Math.sign(diffH) === 1) {
                 imgH = maxImgH;
                 imgW = (canvas.width * imgH) / canvas.height;
             }
-            
+
             const xPos = (pdfWidth - imgW) / 2;
             pdf.addImage(imgData, 'JPEG', xPos, margin, imgW, imgH);
             pdf.save('along-lines-pattern.pdf');
-        } catch(e) {
+        } catch (e) {
             console.error(e);
             alert("PDFの生成中にエラーが発生しました。");
         }
-    };
+    });
 
     // --- Duplicate Tab ---
     if (el('#btnDuplicateTab')) {
-        el('#btnDuplicateTab').onclick = () => {
+        el('#btnDuplicateTab').addEventListener('click', () => {
             const curCodeStr = getFullCodeString(state.code);
-            const encodedCode = window.encodeURIComponent(curCodeStr);
-            const encodedColorA = window.encodeURIComponent(state.colorA);
-            const encodedColorB = window.encodeURIComponent(state.colorB);
-            
-            const baseUrl = window.location.origin + window.location.pathname;
-            const newUrl = `${baseUrl}?cb_code=${encodedCode}&cb_colorA=${encodedColorA}&cb_colorB=${encodedColorB}`;
-            window.open(newUrl, '_blank');
-        };
+            const dupUrl = new URL(window.location.href);
+            dupUrl.search = '';
+            dupUrl.searchParams.set('cb_code', curCodeStr);
+            dupUrl.searchParams.set('cb_colorA', state.colorA);
+            dupUrl.searchParams.set('cb_colorB', state.colorB);
+            if (state.colorAName !== '') {
+                dupUrl.searchParams.set('cb_colorA_name', state.colorAName);
+            }
+            if (state.colorBName !== '') {
+                dupUrl.searchParams.set('cb_colorB_name', state.colorBName);
+            }
+            window.open(dupUrl.toString(), '_blank');
+        });
     }
 
+    refreshPairModeAvailability();
+    applyColorModeUI();
     updateToggles(); draw();
 })();
 //]]>
 </script>
+</div>
+<!-- /wp:html -->
