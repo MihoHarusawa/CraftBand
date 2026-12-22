@@ -264,13 +264,13 @@ Public Class frmMain
 
             chk楕円底個別設定_CheckedChanged(Nothing, Nothing)
 
+            '#122(輪弧の参考値)
+            lbl合わせ位置の直径.Text = .p_unit設定時の寸法単位.TextWithUnit(New Length(2 * nud合わせ位置の半径.Value))
+            lbl底部分の直径.Text = .p_unit設定時の寸法単位.TextWithUnit(New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)))
+            lbl内円の直径.Text = .p_unit設定時の寸法単位.TextWithUnit(New Length(2 * nud内円の半径.Value))
+            lbl底部分の直径.Text = .p_unit設定時の寸法単位.TextWithUnit(New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)))
         End With
 
-        '#122(輪弧の参考値)
-        lbl合わせ位置の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * nud合わせ位置の半径.Value))
-        lbl底部分の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)))
-        lbl内円の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * nud内円の半径.Value))
-        lbl底部分の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)))
 
         '#42
         If isCheckUndef Then
