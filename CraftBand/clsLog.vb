@@ -98,7 +98,7 @@ Public Class clsLog
         sb.Append(vbTab).AppendFormat("FileVersion{0}{1}", Delimiter, vi.FileVersion).AppendLine()
         sb.Append(vbTab).AppendFormat("ProductVersion{0}{1}", Delimiter, vi.ProductVersion).AppendLine()
         sb.Append(vbTab).AppendFormat("FileSize{0}{1:#,0}", Delimiter, New System.IO.FileInfo(path).Length).AppendLine()
-        sb.Append(vbTab).AppendFormat("LastWriteTime{0}{0}", Delimiter, lt)
+        sb.Append(vbTab).AppendFormat("LastWriteTime{0}{1}", Delimiter, lt)
 
         out(sb.ToString, True)
     End Sub

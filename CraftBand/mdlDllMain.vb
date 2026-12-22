@@ -1,9 +1,11 @@
 ﻿Imports System.Drawing
 Imports System.IO
+Imports System.Runtime.InteropServices
 Imports System.Text
 Imports System.Windows.Forms
 Imports CraftBand.clsLog
 Imports CraftBand.DllParameters
+Imports Microsoft.Win32
 
 Public Module mdlDllMain
 
@@ -201,6 +203,10 @@ Public Module mdlDllMain
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance)
         __encShiftJis = System.Text.Encoding.GetEncoding("shift_jis")
 
+        '高DPI対応の設定を行う(#120)
+        Dim dpiSetOk As Boolean = Application.SetHighDpiMode(HighDpiMode.SystemAware)
+        logStartupEnvironment(dpiSetOk, g_isHeadlessMode)
+
         '*ログとEXE名
         Dim exename As String = IO.Path.GetFileNameWithoutExtension(g_clsLog.ExePath)
         For Each enumExe As enumExeName In GetType(enumExeName).GetEnumValues
@@ -355,13 +361,17 @@ Public Module mdlDllMain
             g_clsLog.LogResourceMessage(clsLog.LogLevel.Steps, "LOG_HeadlessEnd", ret)
         Else
             'フォーム表示
-            If mainForm.ShowDialog = DialogResult.OK Then
-                __paras.IsSettingSave = True
-            Else
-                'abort,cancelなど
-                __paras.EndCode = ProcessCode.DialogResultNG '1
-            End If
-            'ダイアログ表示終了
+            AttachLayoutLogger(mainForm)
+            Try
+                If mainForm.ShowDialog = DialogResult.OK Then
+                    __paras.IsSettingSave = True
+                Else
+                    'abort,cancelなど
+                    __paras.EndCode = ProcessCode.DialogResultNG '1
+                End If
+            Finally
+                DetachLayoutLogger(mainForm)
+            End Try            'ダイアログ表示終了
             g_clsLog.LogResourceMessage(clsLog.LogLevel.Steps, "LOG_FormEnd", ret)
         End If
 
@@ -401,5 +411,201 @@ Public Module mdlDllMain
     Public Function GetCommonMasterPath(ByVal enumExe As enumExeName) As String
         Return GetCommonData(MASTER_SECTION, enumExe.ToString)
     End Function
+
+#Region "画面関係(#120)"
+
+    ' SetHighDpiMode の戻り値 (dpiSetOk) と cmdArg.IsHeadlessMode を受け取って Basic ログへ出力
+    Private Sub LogStartupEnvironment(ByVal dpiSetOk As Boolean, ByVal isHeadless As Boolean)
+        If g_clsLog Is Nothing Then Return
+
+        Dim sysDpi As Integer = 96
+        Try
+            Using g As Graphics = Graphics.FromHwnd(IntPtr.Zero)
+                sysDpi = CInt(Math.Round(g.DpiX))
+            End Using
+        Catch
+        End Try
+
+        Dim compat As String = Environment.GetEnvironmentVariable("__COMPAT_LAYER")
+        If String.IsNullOrEmpty(compat) Then compat = "(none)"
+
+        Dim textScale As String = "N/A"
+        Try
+            Dim v As Object = Registry.GetValue("HKEY_CURRENT_USER\Software\Microsoft\Accessibility", "TextScaleFactor", Nothing)
+            If v IsNot Nothing Then textScale = v.ToString()
+        Catch
+        End Try
+
+        Dim screens As New System.Text.StringBuilder()
+        Dim idx As Integer = 0
+        For Each s As Screen In Screen.AllScreens
+            If idx > 0 Then screens.Append(" | ")
+            screens.AppendFormat("#{0}{1} B={2} WA={3}", idx, If(s.Primary, "*", ""), s.Bounds, s.WorkingArea)
+            idx += 1
+        Next
+
+        g_clsLog.LogFormatMessage(
+        clsLog.LogLevel.Basic,
+        "Env: OS={0}, Net={1}, Headless={2}, HighDpiSetOk={3}, Mode={4}, SysDpi={5}({6}%), CompatLayer={7}, TextScale={8}, DefaultFont={9}/{10:F1}pt",
+        Environment.OSVersion.Version,
+        RuntimeInformation.FrameworkDescription,
+        isHeadless,
+        dpiSetOk,
+        Application.HighDpiMode,
+        sysDpi,
+        CInt(Math.Round(sysDpi * 100.0 / 96.0)),
+        compat,
+        textScale,
+        SystemFonts.DefaultFont.Name,
+        SystemFonts.DefaultFont.SizeInPoints)
+
+        g_clsLog.LogFormatMessage(clsLog.LogLevel.Basic, "Screens: {0}", screens.ToString())
+    End Sub
+
+
+    Private Sub AttachLayoutLogger(ByVal frm As Form)
+        If frm Is Nothing OrElse g_clsLog Is Nothing Then Return
+        AddHandler frm.Load, AddressOf OnMainFormLoad
+        AddHandler frm.Shown, AddressOf OnMainFormShown
+        AddHandler frm.FormClosing, AddressOf OnMainFormFormClosing
+    End Sub
+
+    Private Sub DetachLayoutLogger(ByVal frm As Form)
+        If frm Is Nothing Then Return
+        RemoveHandler frm.Load, AddressOf OnMainFormLoad
+        RemoveHandler frm.Shown, AddressOf OnMainFormShown
+        RemoveHandler frm.FormClosing, AddressOf OnMainFormFormClosing
+    End Sub
+
+    Private Sub OnMainFormLoad(ByVal sender As Object, ByVal e As EventArgs)
+        LogFormLayout(TryCast(sender, Form), "LoadAfter", False)
+    End Sub
+
+    Private Sub OnMainFormShown(ByVal sender As Object, ByVal e As EventArgs)
+        Dim frm As Form = TryCast(sender, Form)
+        ClampToWorkingArea(frm)
+        LogFormLayout(TryCast(sender, Form), "Shown", True)
+    End Sub
+
+    Private Sub OnMainFormFormClosing(ByVal sender As Object, ByVal e As FormClosingEventArgs)
+        LogFormLayout(TryCast(sender, Form), "Closing", True)
+    End Sub
+
+    Private Function ToFormClientRect(ByVal frm As Form, ByVal ctrl As Control) As Rectangle
+        If frm Is Nothing OrElse ctrl Is Nothing OrElse ctrl.IsDisposed OrElse ctrl.Parent Is Nothing Then Return Rectangle.Empty
+        Return frm.RectangleToClient(ctrl.Parent.RectangleToScreen(ctrl.Bounds))
+    End Function
+
+    Private Sub CollectBadControls(ByVal frm As Form, ByVal parent As Control, ByVal statusRect As Rectangle, ByVal issues As List(Of String))
+        For Each ctrl As Control In parent.Controls
+            If Not ctrl.Visible Then Continue For
+            If TypeOf ctrl Is StatusStrip OrElse TypeOf ctrl Is MenuStrip Then Continue For
+            If TypeOf ctrl Is TabControl Then
+                Dim tabRect As Rectangle = ToFormClientRect(frm, ctrl)
+                If Not statusRect.IsEmpty AndAlso tabRect.Bottom > statusRect.Top Then
+                    issues.Add(String.Format("{0}(TabBelow:{1}>{2})", ctrl.Name, tabRect.Bottom, statusRect.Top))
+                End If
+                Continue For
+            End If
+            If TypeOf ctrl Is Panel OrElse TypeOf ctrl Is GroupBox OrElse TypeOf ctrl Is SplitContainer Then
+                CollectBadControls(frm, ctrl, statusRect, issues)
+                Continue For
+            End If
+
+            Dim r As Rectangle = ToFormClientRect(frm, ctrl)
+            Dim reasons As New List(Of String)()
+            If Not statusRect.IsEmpty AndAlso r.IntersectsWith(statusRect) Then reasons.Add("Overlap")
+            If Not statusRect.IsEmpty AndAlso r.Bottom > statusRect.Top Then reasons.Add("BelowStatus")
+            If r.Bottom > frm.ClientSize.Height OrElse r.Right > frm.ClientSize.Width Then reasons.Add("OutClient")
+            If reasons.Count > 0 Then
+                issues.Add(String.Format("{0}({1})", ctrl.Name, String.Join("/", reasons)))
+            End If
+        Next
+    End Sub
+
+    Private Sub LogFormLayout(ByVal frm As Form, ByVal tag As String, ByVal checkControls As Boolean)
+        If frm Is Nothing OrElse frm.IsDisposed OrElse g_clsLog Is Nothing Then Return
+        Try
+            Dim wa As Rectangle = Screen.FromControl(frm).WorkingArea
+            Dim statusStrip As StatusStrip = Nothing
+            Dim tabCtrl As TabControl = Nothing
+            For Each ctrl As Control In frm.Controls
+                If statusStrip Is Nothing AndAlso TypeOf ctrl Is StatusStrip Then statusStrip = DirectCast(ctrl, StatusStrip)
+                If tabCtrl Is Nothing AndAlso TypeOf ctrl Is TabControl Then tabCtrl = DirectCast(ctrl, TabControl)
+            Next
+
+            Dim statusRect As Rectangle = If(statusStrip Is Nothing, Rectangle.Empty, ToFormClientRect(frm, statusStrip))
+            Dim tabRect As Rectangle = If(tabCtrl Is Nothing, Rectangle.Empty, ToFormClientRect(frm, tabCtrl))
+            Dim outWA As Boolean = (frm.WindowState = FormWindowState.Normal AndAlso Not wa.Contains(frm.Bounds))
+
+            Dim issuesText As String = "(skip)"
+            If checkControls AndAlso frm.WindowState <> FormWindowState.Minimized Then
+                Dim issues As New List(Of String)()
+                CollectBadControls(frm, frm, statusRect, issues)
+                issuesText = If(issues.Count = 0, "(none)", String.Join(",", issues))
+            End If
+
+            g_clsLog.LogFormatMessage(
+                clsLog.LogLevel.Basic,
+                "Layout[{0}] Dpi={1}, Scale={2}/{3}->{4}, Font={5}/{6:F1}pt, Size={7}, Client={8}, Min={9}, Loc={10}, State={11}, Restore={12}, WA={13}, Tab={14}, Status={15}, OutWA={16}, Issues={17}",
+                tag,
+                frm.DeviceDpi,
+                frm.AutoScaleMode,
+                frm.AutoScaleDimensions,
+                frm.CurrentAutoScaleDimensions,
+                frm.Font.Name,
+                frm.Font.SizeInPoints,
+                frm.Size,
+                frm.ClientSize,
+                frm.MinimumSize,
+                frm.Location,
+                frm.WindowState,
+                frm.RestoreBounds,
+                wa,
+                tabRect,
+                statusRect,
+                outWA,
+                issuesText)
+        Catch ex As Exception
+            g_clsLog.LogFormatMessage(clsLog.LogLevel.Basic, "LogFormLayout Error[{0}]: {1}", tag, ex.Message)
+        End Try
+    End Sub
+
+    '表示位置の調整（作業領域内に収める）
+    Private Sub ClampToWorkingArea(ByVal frm As Form)
+        If frm Is Nothing OrElse frm.IsDisposed Then Return
+        If frm.WindowState <> FormWindowState.Normal Then Return
+
+        Dim wa As Rectangle = Screen.FromControl(frm).WorkingArea
+        Dim newW As Integer = frm.Width
+        Dim newH As Integer = frm.Height
+
+        ' 保存サイズが作業領域より大きい場合だけ縮小（MinimumSize未満にはしない）
+        If newW > wa.Width Then
+            newW = Math.Max(frm.MinimumSize.Width, wa.Width)
+            If newW > frm.Width Then newW = frm.Width
+        End If
+        If newH > wa.Height Then
+            newH = Math.Max(frm.MinimumSize.Height, wa.Height)
+            If newH > frm.Height Then newH = frm.Height
+        End If
+
+        ' 右下からはみ出す分を戻しつつ、最後に左上(wa.Left/Top)を優先してタイトルバーを守る
+        Dim newX As Integer = Math.Max(wa.Left, Math.Min(frm.Left, wa.Right - newW))
+        Dim newY As Integer = Math.Max(wa.Top, Math.Min(frm.Top, wa.Bottom - newH))
+
+        If newX <> frm.Left OrElse newY <> frm.Top OrElse newW <> frm.Width OrElse newH <> frm.Height Then
+            Dim before As Rectangle = frm.Bounds
+            frm.SetBounds(newX, newY, newW, newH)
+            If g_clsLog IsNot Nothing Then
+                g_clsLog.LogFormatMessage(
+                    clsLog.LogLevel.Basic,
+                    "Clamp[Shown] Before={0}, After={1}, WA={2}, Min={3}",
+                    before, frm.Bounds, wa, frm.MinimumSize)
+            End If
+        End If
+    End Sub
+
+#End Region
 
 End Module
