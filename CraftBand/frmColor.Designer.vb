@@ -429,6 +429,7 @@ Partial Class frmColor
         MaximizeBox = False
         MinimizeBox = False
         Name = "frmColor"
+        StartPosition = Windows.Forms.FormStartPosition.CenterParent
         Text = "描画色"
         CType(BindingSource描画色, ComponentModel.ISupportInitialize).EndInit()
         CType(dgvData, ComponentModel.ISupportInitialize).EndInit()

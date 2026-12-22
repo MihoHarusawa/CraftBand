@@ -155,6 +155,7 @@ Partial Class frmUpDownPattern
         MaximizeBox = False
         MinimizeBox = False
         Name = "frmUpDownPattern"
+        StartPosition = Windows.Forms.FormStartPosition.CenterParent
         Text = "上下図"
         CType(dgvData, ComponentModel.ISupportInitialize).EndInit()
         CType(BindingSource上下図, ComponentModel.ISupportInitialize).EndInit()

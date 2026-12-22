@@ -40,9 +40,9 @@ Public Class frmGauge
 
         'Grid
         Dim format As String = String.Format("N{0}", g_clsSelectBasics.p_unit設定時の寸法単位.DecimalPlaces)
-        Me.f_dコマ寸法実測値.DefaultCellStyle.Format = format
+        'Me.f_dコマ寸法実測値.DefaultCellStyle.Format = format
         Me.f_dコマ寸法計算値.DefaultCellStyle.Format = format
-        Me.f_dコマ要尺実測値.DefaultCellStyle.Format = format
+        'Me.f_dコマ要尺実測値.DefaultCellStyle.Format = format
         Me.f_dコマ要尺計算値.DefaultCellStyle.Format = format
 
         _loaded = True

@@ -231,6 +231,7 @@ Partial Class frmColorRepeat
         MaximizeBox = False
         MinimizeBox = False
         Name = "frmColorRepeat"
+        StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
         Text = "色の繰り返し"
         CType(dgvColorRepeat, ComponentModel.ISupportInitialize).EndInit()
         CType(BindingSourceColorRepeat, ComponentModel.ISupportInitialize).EndInit()

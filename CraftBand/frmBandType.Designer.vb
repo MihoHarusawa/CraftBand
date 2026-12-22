@@ -555,6 +555,7 @@ Partial Class frmBandType
         Controls.Add(dgvData)
         MinimumSize = New System.Drawing.Size(764, 284)
         Name = "frmBandType"
+        StartPosition = FormStartPosition.CenterParent
         Text = "バンドの種類"
         CType(dgvData, System.ComponentModel.ISupportInitialize).EndInit()
         CType(BindingSourceバンドの種類, System.ComponentModel.ISupportInitialize).EndInit()

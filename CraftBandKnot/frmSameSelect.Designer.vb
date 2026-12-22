@@ -36,20 +36,20 @@ Partial Class frmSameSelect
         ' lbl長さ指定
         ' 
         lbl長さ指定.AutoSize = True
-        lbl長さ指定.Location = New Point(12, 9)
+        lbl長さ指定.Location = New Point(25, 9)
         lbl長さ指定.Name = "lbl長さ指定"
-        lbl長さ指定.Size = New Size(459, 57)
+        lbl長さ指定.Size = New Size(483, 57)
         lbl長さ指定.TabIndex = 0
-        lbl長さ指定.Text = "現在のコマ数で、縦ひも・横ひもが全て同じ長さになるよう計算します。" & vbCrLf & "結果は、各ひもの「ひも長加算」「ひも長加算2」に上書きセットします。" & vbCrLf & "正方形の底編みにおいて、どの値に合わせるか、基準となる長さを指定してください。"
+        lbl長さ指定.Text = "現在のコマ数で、縦ひも・横ひもが全て同じ長さになるよう計算します。" & vbCrLf & "結果は、各ひもの「ひも長加算」「ひも長加算2」に上書きセットします。" & vbCrLf & "正方形の底編みからの残りを、どの値に合わせるか、基準となる長さを指定してください。"
         ' 
         ' rad縦横同一
         ' 
         rad縦横同一.AutoSize = True
         rad縦横同一.Location = New Point(84, 108)
         rad縦横同一.Name = "rad縦横同一"
-        rad縦横同一.Size = New Size(328, 23)
+        rad縦横同一.Size = New Size(405, 23)
         rad縦横同一.TabIndex = 1
-        rad縦横同一.Text = "底編み完了時、4方向全ての残りひもが同じになる長さ" & vbCrLf
+        rad縦横同一.Text = "四方同一長: 底編み完了時、4方向全ての残りひもが同じになる長さ" & vbCrLf
         rad縦横同一.UseVisualStyleBackColor = True
         ' 
         ' rad対角線同一
@@ -57,15 +57,15 @@ Partial Class frmSameSelect
         rad対角線同一.AutoSize = True
         rad対角線同一.Location = New Point(84, 137)
         rad対角線同一.Name = "rad対角線同一"
-        rad対角線同一.Size = New Size(384, 23)
+        rad対角線同一.Size = New Size(475, 23)
         rad対角線同一.TabIndex = 2
-        rad対角線同一.Text = "対角線位置のコマ全てが、縦ひも・横ひもとも中央に編まれる長さ"
+        rad対角線同一.Text = "対角線同一長: 対角線位置のコマ全てが、縦ひも・横ひもとも中央に編まれる長さ"
         rad対角線同一.UseVisualStyleBackColor = True
         ' 
         ' btnOK
         ' 
         btnOK.DialogResult = DialogResult.OK
-        btnOK.Location = New Point(265, 203)
+        btnOK.Location = New Point(330, 203)
         btnOK.Name = "btnOK"
         btnOK.Size = New Size(111, 44)
         btnOK.TabIndex = 4
@@ -76,7 +76,7 @@ Partial Class frmSameSelect
         ' btnキャンセル
         ' 
         btnキャンセル.DialogResult = DialogResult.Cancel
-        btnキャンセル.Location = New Point(382, 203)
+        btnキャンセル.Location = New Point(447, 203)
         btnキャンセル.Name = "btnキャンセル"
         btnキャンセル.Size = New Size(111, 44)
         btnキャンセル.TabIndex = 5
@@ -89,16 +89,16 @@ Partial Class frmSameSelect
         radクリア.AutoSize = True
         radクリア.Location = New Point(84, 166)
         radクリア.Name = "radクリア"
-        radクリア.Size = New Size(390, 23)
+        radクリア.Size = New Size(439, 23)
         radクリア.TabIndex = 3
-        radクリア.Text = "「ひも長加算」「ひも長加算2」を全てクリアし、各最適な長さに戻す"
+        radクリア.Text = "最適長: 「ひも長加算」「ひも長加算2」を全てクリアし、各最適な長さに戻す"
         radクリア.UseVisualStyleBackColor = True
         ' 
         ' lblエラー
         ' 
         lblエラー.AutoSize = True
         lblエラー.ForeColor = Color.Red
-        lblエラー.Location = New Point(12, 75)
+        lblエラー.Location = New Point(29, 75)
         lblエラー.Name = "lblエラー"
         lblエラー.Size = New Size(97, 19)
         lblエラー.TabIndex = 6
@@ -109,7 +109,7 @@ Partial Class frmSameSelect
         ' 
         AutoScaleDimensions = New SizeF(8F, 19F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(505, 255)
+        ClientSize = New Size(568, 255)
         Controls.Add(lblエラー)
         Controls.Add(radクリア)
         Controls.Add(btnキャンセル)

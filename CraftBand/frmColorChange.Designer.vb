@@ -238,6 +238,7 @@ Partial Class frmColorChange
         MinimizeBox = False
         MinimumSize = New System.Drawing.Size(700, 312)
         Name = "frmColorChange"
+        StartPosition = System.Windows.Forms.FormStartPosition.CenterParent
         Text = "色の変更"
         CType(dgvColorChange, ComponentModel.ISupportInitialize).EndInit()
         CType(BindingSourceColorChange, ComponentModel.ISupportInitialize).EndInit()
