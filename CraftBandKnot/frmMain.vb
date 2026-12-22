@@ -700,11 +700,15 @@ Public Class frmMain
         End If
         ShowDefaultTabControlPage(enumReason._Always)
 
+        Dim b斜め立ち上げ As Boolean = chk斜め立ち上げ.Checked
+
         _clsDataTables.Clear()
         _clsDataTables.SetInitialValue()
         Save目標寸法(_clsDataTables.p_row目標寸法) '画面値
-
         DispTables(_clsDataTables)
+
+        chk斜め立ち上げ.Checked = b斜め立ち上げ
+
     End Sub
 
     '規定値

@@ -1032,17 +1032,29 @@ Class clsCalcKnot
     '高さ寸法から高さのコマ数
     Private Function calc_Target_高さ()
         Dim i高さのコマ数 As Integer = Int(_d高さ_目標 / p_dコマベース_計算)
-        If Not _b内側区分 Then
+        Dim d高さのコマ数 As Double = i高さのコマ数 '#118
+        If _b内側区分 Then
+            If _b斜め立ち上げ AndAlso (d高さのコマ数 + 0.5) * p_dコマベース_計算 <= _d高さ_目標 Then
+                d高さのコマ数 += 0.5
+            End If
+        Else
             Do While i高さのコマ数 * p_dコマベース_計算 < _d高さ_目標
                 i高さのコマ数 += 1
+                d高さのコマ数 = i高さのコマ数
             Loop
+            If _b斜め立ち上げ AndAlso _d高さ_目標 <= (d高さのコマ数 - 0.5) * p_dコマベース_計算 Then
+                d高さのコマ数 -= 0.5
+            End If
         End If
         If i高さのコマ数 = 0 Then
             i高さのコマ数 = 1
         End If
+        If d高さのコマ数 = 0 Then
+            d高さのコマ数 = 0.5
+        End If
 
         _Data.p_row底_縦横.Value("f_i高さのコマ数") = i高さのコマ数
-        _Data.p_row底_縦横.Value("f_d高さの四角数") = i高さのコマ数
+        _Data.p_row底_縦横.Value("f_d高さの四角数") = d高さのコマ数
         _Data.p_row底_縦横.Value("f_i折り返しコマ数") = 0
 
         Return True
@@ -2385,7 +2397,11 @@ Class clsCalcKnot
 
         row = output.NextNewRow
         row.f_s色 = text高さ寸法()
-        row.f_s本幅 = _i高さのコマ数
+        If _b斜め立ち上げ Then '#118
+            row.f_s本幅 = _d高さのコマ数
+        Else
+            row.f_s本幅 = _i高さのコマ数
+        End If
         row.f_sひも本数 = output.outLengthText(p_dコマベース_高さ)
         row.f_sひも長 = output.outLengthText(p_d縁厚さプラス_高さ)
         row.f_sメモ = textマイひも長係数()
