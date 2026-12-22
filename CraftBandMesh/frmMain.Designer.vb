@@ -323,6 +323,7 @@ Partial Class frmMain
         rad底_下上 = New RadioButton()
         rad底_上下なし = New RadioButton()
         chk側面 = New CheckBox()
+        ctrPreview1 = New CraftBand.ctrPreview()
         tpage輪弧 = New TabPage()
         lblResult = New Label()
         txtCalc2 = New TextBox()
@@ -366,7 +367,6 @@ Partial Class frmMain
         lbl底 = New Label()
         lbl最大 = New Label()
         lbl最大周の径 = New Label()
-        ctrPreview1 = New CraftBand.ctrPreview()
         CType(nud基本のひも幅, ComponentModel.ISupportInitialize).BeginInit()
         CType(nud横寸法, ComponentModel.ISupportInitialize).BeginInit()
         CType(nud縦寸法, ComponentModel.ISupportInitialize).BeginInit()
@@ -1404,42 +1404,42 @@ Partial Class frmMain
         ' 
         ' lbl底部分の直径
         ' 
-        lbl底部分の直径.AutoSize = True
         lbl底部分の直径.Location = New Point(285, 233)
         lbl底部分の直径.Name = "lbl底部分の直径"
-        lbl底部分の直径.Size = New Size(129, 19)
+        lbl底部分の直径.Size = New Size(80, 19)
         lbl底部分の直径.TabIndex = 22
-        lbl底部分の直径.Text = "底部分の直径length"
+        lbl底部分の直径.Text = "(底部分の直径)"
+        lbl底部分の直径.TextAlign = ContentAlignment.TopRight
         ToolTip1.SetToolTip(lbl底部分の直径, "底部分の直径")
         ' 
         ' lbl合わせ位置の直径
         ' 
-        lbl合わせ位置の直径.AutoSize = True
         lbl合わせ位置の直径.Location = New Point(285, 197)
         lbl合わせ位置の直径.Name = "lbl合わせ位置の直径"
-        lbl合わせ位置の直径.Size = New Size(153, 19)
+        lbl合わせ位置の直径.Size = New Size(80, 19)
         lbl合わせ位置の直径.TabIndex = 18
-        lbl合わせ位置の直径.Text = "合わせ位置の直径length"
+        lbl合わせ位置の直径.Text = "(合わせ位置の直径)"
+        lbl合わせ位置の直径.TextAlign = ContentAlignment.TopRight
         ToolTip1.SetToolTip(lbl合わせ位置の直径, "合わせ位置の直径")
         ' 
         ' lbl内円の直径
         ' 
-        lbl内円の直径.AutoSize = True
         lbl内円の直径.Location = New Point(285, 161)
         lbl内円の直径.Name = "lbl内円の直径"
-        lbl内円の直径.Size = New Size(115, 19)
+        lbl内円の直径.Size = New Size(80, 19)
         lbl内円の直径.TabIndex = 14
-        lbl内円の直径.Text = "内円の直径length"
+        lbl内円の直径.Text = "(内円の直径)"
+        lbl内円の直径.TextAlign = ContentAlignment.TopRight
         ToolTip1.SetToolTip(lbl内円の直径, "内円の直径")
         ' 
         ' lbl縦ひも幅length
         ' 
-        lbl縦ひも幅length.AutoSize = True
         lbl縦ひも幅length.Location = New Point(285, 40)
         lbl縦ひも幅length.Name = "lbl縦ひも幅length"
-        lbl縦ひも幅length.Size = New Size(98, 19)
+        lbl縦ひも幅length.Size = New Size(80, 19)
         lbl縦ひも幅length.TabIndex = 3
-        lbl縦ひも幅length.Text = "縦ひも幅length"
+        lbl縦ひも幅length.Text = "(縦ひも幅)"
+        lbl縦ひも幅length.TextAlign = ContentAlignment.TopRight
         ToolTip1.SetToolTip(lbl縦ひも幅length, "幅の寸法")
         ' 
         ' Label4
@@ -3168,6 +3168,15 @@ Partial Class frmMain
         chk側面.Text = "側面"
         chk側面.UseVisualStyleBackColor = True
         ' 
+        ' ctrPreview1
+        ' 
+        ctrPreview1.Dock = DockStyle.Fill
+        ctrPreview1.Location = New Point(3, 3)
+        ctrPreview1.Name = "ctrPreview1"
+        ctrPreview1.PanelSize = New Size(713, 339)
+        ctrPreview1.Size = New Size(899, 385)
+        ctrPreview1.TabIndex = 3
+        ' 
         ' tpage輪弧
         ' 
         tpage輪弧.Controls.Add(lblFig底の周に対するひも幅の割合)
@@ -3615,15 +3624,6 @@ Partial Class frmMain
         lbl最大周の径.Size = New Size(76, 19)
         lbl最大周の径.TabIndex = 58
         lbl最大周の径.Text = "最大周の径"
-        ' 
-        ' ctrPreview1
-        ' 
-        ctrPreview1.Dock = DockStyle.Fill
-        ctrPreview1.Location = New Point(3, 3)
-        ctrPreview1.Name = "ctrPreview1"
-        ctrPreview1.PanelSize = New Size(713, 339)
-        ctrPreview1.Size = New Size(899, 385)
-        ctrPreview1.TabIndex = 3
         ' 
         ' frmMain
         ' 

@@ -266,6 +266,12 @@ Public Class frmMain
 
         End With
 
+        '#122(輪弧の参考値)
+        lbl合わせ位置の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * nud合わせ位置の半径.Value))
+        lbl底部分の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)))
+        lbl内円の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * nud内円の半径.Value))
+        lbl底部分の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)))
+
         '#42
         If isCheckUndef Then
             '未定義色の変更確認
@@ -1703,7 +1709,7 @@ Public Class frmMain
 
     Private Sub nud合わせ位置の半径_ValueChanged(sender As Object, e As EventArgs) Handles nud合わせ位置の半径.ValueChanged
         If nud合わせ位置の半径.Enabled AndAlso 0 < nud合わせ位置の半径.Value Then
-            lbl合わせ位置の直径.Text = New Length(2 * nud合わせ位置の半径.Value).TextWithUnit
+            lbl合わせ位置の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * nud合わせ位置の半径.Value))
         Else
             lbl合わせ位置の直径.Text = ""
         End If
@@ -1711,7 +1717,7 @@ Public Class frmMain
     End Sub
 
     Private Sub nud底部分の径_ValueChanged(sender As Object, e As EventArgs) Handles nud底部分の径.ValueChanged
-        lbl底部分の直径.Text = New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)).TextWithUnit
+        lbl底部分の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)))
         recalc(CalcCategory.Circle, sender)
     End Sub
 
@@ -1720,8 +1726,8 @@ Public Class frmMain
     End Sub
 
     Private Sub nud内円の半径_ValueChanged(sender As Object, e As EventArgs) Handles nud内円の半径.ValueChanged
-        lbl内円の直径.Text = New Length(2 * nud内円の半径.Value).TextWithUnit
-        lbl底部分の直径.Text = New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)).TextWithUnit
+        lbl内円の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * nud内円の半径.Value))
+        lbl底部分の直径.Text = g_clsSelectBasics.p_unit設定時の寸法単位.TextWithUnit(New Length(2 * (nud内円の半径.Value + nud底部分の径.Value)))
         recalc(CalcCategory.Circle, sender)
     End Sub
 
