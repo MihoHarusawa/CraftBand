@@ -670,7 +670,9 @@ Public Class frmMain
         End If
         _clsCalcSquare.adjust_側面()
 
-        ShowColorChangeForm(_clsDataTables)
+        If 0 < ShowColorChangeForm(_clsDataTables) Then
+            recalc(CalcCategory.BandColor)
+        End If
     End Sub
 
     '色と幅の繰り返しの初期化(#51)

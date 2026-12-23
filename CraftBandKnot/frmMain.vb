@@ -675,6 +675,7 @@ Public Class frmMain
         New CColorRepeatSetting(lbl縦ひも.Text, enumDataID._tbl縦横展開, String.Format("f_iひも種={0}", CType(enumひも種.i_縦, Integer)), "f_iひも番号 ASC", False, True)}
 
         Return CreateColorRepeatForm(_ColorRepeatSettings)
+        '各ひもはタブで再表示
     End Function
     '色と幅の繰り返し
     Private Sub ToolStripMenuItemEditColorRepeat_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItemEditColorRepeat.Click
@@ -687,6 +688,7 @@ Public Class frmMain
         _clsCalcKnot.adjust_側面()
 
         ShowColorRepeatForm(_clsDataTables)
+        '各ひもはタブで再表示
     End Sub
 
     'リセット
