@@ -203,6 +203,7 @@ Partial Class frmBandTypeWidth
         MaximizeBox = False
         MinimizeBox = False
         Name = "frmBandTypeWidth"
+        StartPosition = Windows.Forms.FormStartPosition.CenterParent
         Text = "何本幅ごとの幅 <{0}>"
         CType(dgvData, ComponentModel.ISupportInitialize).EndInit()
         CType(BindingSource本幅の幅リスト, ComponentModel.ISupportInitialize).EndInit()

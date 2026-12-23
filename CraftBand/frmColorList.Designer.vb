@@ -88,6 +88,7 @@ Partial Class frmColorList
         MinimizeBox = False
         MinimumSize = New System.Drawing.Size(266, 179)
         Name = "frmColorList"
+        StartPosition = Windows.Forms.FormStartPosition.CenterParent
         Text = "使用色の選択"
         ResumeLayout(False)
 
