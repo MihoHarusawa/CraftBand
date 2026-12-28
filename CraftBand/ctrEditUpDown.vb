@@ -1334,13 +1334,17 @@ Public Class ctrEditUpDown
                     cto = (_ColumnCount \ 2) + 1
 
                 Case range_type.range_check_on, range_type.range_check_off
+                    Dim range_all As Boolean = Not (IsValidArea AndAlso 1 < CellSelectedCount)
                     Dim read As New CDataGridValues(Me)
                     For row As Integer = 0 To _RowCount - 1
                         For col As Integer = cDataStartColumnIndex To _ColumnCount
-                            If range = range_type.range_check_on Then
-                                _DGV.Rows(row).Cells(col).Selected = read._CellChecked(col, row)
-                            ElseIf range = range_type.range_check_off Then
-                                _DGV.Rows(row).Cells(col).Selected = Not read._CellChecked(col, row)
+                            '#124 選択領域の中から
+                            If range_all OrElse _DGV.Rows(row).Cells(col).Selected Then
+                                If range = range_type.range_check_on Then
+                                    _DGV.Rows(row).Cells(col).Selected = read._CellChecked(col, row)
+                                ElseIf range = range_type.range_check_off Then
+                                    _DGV.Rows(row).Cells(col).Selected = Not read._CellChecked(col, row)
+                                End If
                             End If
                         Next
                     Next
