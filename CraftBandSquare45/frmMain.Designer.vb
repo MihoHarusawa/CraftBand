@@ -122,6 +122,7 @@ Partial Class frmMain
         radうら = New RadioButton()
         radおもて = New RadioButton()
         chk底編み = New CheckBox()
+        chk縦ライン = New CheckBox()
         MenuStrip1 = New MenuStrip()
         ToolStripMenuItemFile = New ToolStripMenuItem()
         ToolStripMenuItemFileNew = New ToolStripMenuItem()
@@ -909,19 +910,19 @@ Partial Class frmMain
         nud底に.Location = New Point(245, 35)
         nud底に.Name = "nud底に"
         nud底に.Size = New Size(46, 26)
-        nud底に.TabIndex = 4
+        nud底に.TabIndex = 5
         ToolTip1.SetToolTip(nud底に, "底側(辺を含まない)にいくつ連続するか")
         nud底に.Value = New Decimal(New Integer() {1, 0, 0, 0})
         ' 
         ' chk横の辺
         ' 
         chk横の辺.AutoSize = True
-        chk横の辺.Location = New Point(11, 35)
+        chk横の辺.Location = New Point(11, 22)
         chk横の辺.Name = "chk横の辺"
         chk横の辺.Size = New Size(67, 23)
         chk横の辺.TabIndex = 0
         chk横の辺.Text = "横の辺"
-        ToolTip1.SetToolTip(chk横の辺, "左上と右下(横の四角数側)の辺のチェックの状態" & vbCrLf & "右上と左下(縦の四角数側)は逆になります")
+        ToolTip1.SetToolTip(chk横の辺, "前面左下から、垂直に・底に、で指定した数ぶん" & vbCrLf & "編集状態はこのCheckBoxの状態と一致します")
         chk横の辺.UseVisualStyleBackColor = True
         ' 
         ' nud垂直に
@@ -929,7 +930,7 @@ Partial Class frmMain
         nud垂直に.Location = New Point(144, 34)
         nud垂直に.Name = "nud垂直に"
         nud垂直に.Size = New Size(46, 26)
-        nud垂直に.TabIndex = 2
+        nud垂直に.TabIndex = 3
         ToolTip1.SetToolTip(nud垂直に, "立ち上げる側(辺を含む)にいくつ連続するか")
         nud垂直に.Value = New Decimal(New Integer() {1, 0, 0, 0})
         ' 
@@ -938,7 +939,7 @@ Partial Class frmMain
         btn合わせる.Location = New Point(312, 24)
         btn合わせる.Name = "btn合わせる"
         btn合わせる.Size = New Size(111, 43)
-        btn合わせる.TabIndex = 5
+        btn合わせる.TabIndex = 6
         btn合わせる.Text = "合わせる(&I)"
         ToolTip1.SetToolTip(btn合わせる, "編集サイズを現在の四角数(ひも数)に合わせます")
         btn合わせる.UseVisualStyleBackColor = True
@@ -1152,6 +1153,17 @@ Partial Class frmMain
         chk底編み.Text = "底編み"
         ToolTip1.SetToolTip(chk底編み, "底編み箇所のみ表示")
         chk底編み.UseVisualStyleBackColor = True
+        ' 
+        ' chk縦ライン
+        ' 
+        chk縦ライン.AutoSize = True
+        chk縦ライン.Location = New Point(11, 49)
+        chk縦ライン.Name = "chk縦ライン"
+        chk縦ライン.Size = New Size(72, 23)
+        chk縦ライン.TabIndex = 1
+        chk縦ライン.Text = "縦ライン"
+        ToolTip1.SetToolTip(chk縦ライン, "チェックオフにすると 水平方向のライン(横網代)" & vbCrLf & "チェックオンにすると 垂直方向のライン(縦網代)")
+        chk縦ライン.UseVisualStyleBackColor = True
         ' 
         ' MenuStrip1
         ' 
@@ -2029,6 +2041,7 @@ Partial Class frmMain
         ' 
         ' grp縦横の四角
         ' 
+        grp縦横の四角.Controls.Add(chk縦ライン)
         grp縦横の四角.Controls.Add(lbl底に)
         grp縦横の四角.Controls.Add(nud底に)
         grp縦横の四角.Controls.Add(lbl垂直に)
@@ -2048,7 +2061,7 @@ Partial Class frmMain
         lbl底に.Location = New Point(203, 37)
         lbl底に.Name = "lbl底に"
         lbl底に.Size = New Size(34, 19)
-        lbl底に.TabIndex = 3
+        lbl底に.TabIndex = 4
         lbl底に.Text = "底に"
         ' 
         ' lbl垂直に
@@ -2057,7 +2070,7 @@ Partial Class frmMain
         lbl垂直に.Location = New Point(90, 37)
         lbl垂直に.Name = "lbl垂直に"
         lbl垂直に.Size = New Size(48, 19)
-        lbl垂直に.TabIndex = 1
+        lbl垂直に.TabIndex = 2
         lbl垂直に.Text = "垂直に"
         ' 
         ' editUpDown
@@ -3007,4 +3020,5 @@ Partial Class frmMain
     Friend WithEvents ctrPreview1 As ctrPreview
     Friend WithEvents ctrPreview2 As ctrPreview
     Friend WithEvents chk底編み As CheckBox
+    Friend WithEvents chk縦ライン As CheckBox
 End Class

@@ -47,6 +47,8 @@ Partial Class ctrEditUpDown
         btn左右反転 = New Windows.Forms.Button()
         btnランダム = New Windows.Forms.Button()
         btnサイズ変更 = New Windows.Forms.Button()
+        btn側面確認 = New Windows.Forms.Button()
+        btn前右to背左 = New Windows.Forms.Button()
         lbl上下のメモ = New Windows.Forms.Label()
         txt上下のメモ = New Windows.Forms.TextBox()
         lbl本_垂直 = New Windows.Forms.Label()
@@ -192,7 +194,6 @@ Partial Class ctrEditUpDown
         MenuItemCancel = New Windows.Forms.ToolStripMenuItem()
         BindingSourceひも上下 = New System.Windows.Forms.BindingSource(components)
         Panel = New Windows.Forms.Panel()
-        btn側面確認 = New Windows.Forms.Button()
         grp設定ファイル.SuspendLayout()
         CType(nud垂直に, ComponentModel.ISupportInitialize).BeginInit()
         CType(nud水平に, ComponentModel.ISupportInitialize).BeginInit()
@@ -205,9 +206,9 @@ Partial Class ctrEditUpDown
         ' btn左回転
         ' 
         btn左回転.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Left
-        btn左回転.Location = New System.Drawing.Point(589, 391)
+        btn左回転.Location = New System.Drawing.Point(589, 371)
         btn左回転.Name = "btn左回転"
-        btn左回転.Size = New System.Drawing.Size(111, 46)
+        btn左回転.Size = New System.Drawing.Size(111, 44)
         btn左回転.TabIndex = 27
         btn左回転.Text = "左回転(&L)"
         ToolTip1.SetToolTip(btn左回転, "パターンを左に90度回転します" & vbCrLf & "(正方形選択はその領域、以外は全体)")
@@ -218,9 +219,9 @@ Partial Class ctrEditUpDown
         rad右.Anchor = Windows.Forms.AnchorStyles.Top Or Windows.Forms.AnchorStyles.Right
         rad右.AutoSize = True
         rad右.Checked = True
-        rad右.Location = New System.Drawing.Point(753, 191)
+        rad右.Location = New System.Drawing.Point(759, 181)
         rad右.Name = "rad右"
-        rad右.Size = New System.Drawing.Size(45, 24)
+        rad右.Size = New System.Drawing.Size(41, 23)
         rad右.TabIndex = 18
         rad右.TabStop = True
         rad右.Text = "右"
@@ -231,9 +232,9 @@ Partial Class ctrEditUpDown
         ' 
         rad左.Anchor = Windows.Forms.AnchorStyles.Top Or Windows.Forms.AnchorStyles.Right
         rad左.AutoSize = True
-        rad左.Location = New System.Drawing.Point(689, 191)
+        rad左.Location = New System.Drawing.Point(695, 181)
         rad左.Name = "rad左"
-        rad左.Size = New System.Drawing.Size(45, 24)
+        rad左.Size = New System.Drawing.Size(41, 23)
         rad左.TabIndex = 16
         rad左.Text = "左"
         ToolTip1.SetToolTip(rad左, "左方向")
@@ -243,9 +244,9 @@ Partial Class ctrEditUpDown
         ' 
         rad下.Anchor = Windows.Forms.AnchorStyles.Top Or Windows.Forms.AnchorStyles.Right
         rad下.AutoSize = True
-        rad下.Location = New System.Drawing.Point(730, 221)
+        rad下.Location = New System.Drawing.Point(736, 210)
         rad下.Name = "rad下"
-        rad下.Size = New System.Drawing.Size(45, 24)
+        rad下.Size = New System.Drawing.Size(41, 23)
         rad下.TabIndex = 17
         rad下.Text = "下"
         ToolTip1.SetToolTip(rad下, "下方向")
@@ -255,9 +256,9 @@ Partial Class ctrEditUpDown
         ' 
         rad上.Anchor = Windows.Forms.AnchorStyles.Top Or Windows.Forms.AnchorStyles.Right
         rad上.AutoSize = True
-        rad上.Location = New System.Drawing.Point(730, 156)
+        rad上.Location = New System.Drawing.Point(736, 148)
         rad上.Name = "rad上"
-        rad上.Size = New System.Drawing.Size(45, 24)
+        rad上.Size = New System.Drawing.Size(41, 23)
         rad上.TabIndex = 15
         rad上.Text = "上"
         ToolTip1.SetToolTip(rad上, "上方向")
@@ -266,9 +267,9 @@ Partial Class ctrEditUpDown
         ' btnチェック
         ' 
         btnチェック.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Right
-        btnチェック.Location = New System.Drawing.Point(683, 391)
+        btnチェック.Location = New System.Drawing.Point(685, 371)
         btnチェック.Name = "btnチェック"
-        btnチェック.Size = New System.Drawing.Size(111, 46)
+        btnチェック.Size = New System.Drawing.Size(111, 44)
         btnチェック.TabIndex = 21
         btnチェック.Text = "チェック(&K)"
         ToolTip1.SetToolTip(btnチェック, "パターンをチェックします")
@@ -277,9 +278,9 @@ Partial Class ctrEditUpDown
         ' btn追加
         ' 
         btn追加.Anchor = Windows.Forms.AnchorStyles.Top Or Windows.Forms.AnchorStyles.Right
-        btn追加.Location = New System.Drawing.Point(683, 251)
+        btn追加.Location = New System.Drawing.Point(685, 238)
         btn追加.Name = "btn追加"
-        btn追加.Size = New System.Drawing.Size(111, 46)
+        btn追加.Size = New System.Drawing.Size(111, 44)
         btn追加.TabIndex = 19
         btn追加.Text = "追加(&A)"
         ToolTip1.SetToolTip(btn追加, "指定した方向に1行/1列増やします")
@@ -288,9 +289,9 @@ Partial Class ctrEditUpDown
         ' lbl垂直残
         ' 
         lbl垂直残.AutoSize = True
-        lbl垂直残.Location = New System.Drawing.Point(337, 93)
+        lbl垂直残.Location = New System.Drawing.Point(337, 88)
         lbl垂直残.Name = "lbl垂直残"
-        lbl垂直残.Size = New System.Drawing.Size(54, 20)
+        lbl垂直残.Size = New System.Drawing.Size(51, 19)
         lbl垂直残.TabIndex = 8
         lbl垂直残.Text = "垂直残"
         ToolTip1.SetToolTip(lbl垂直残, "ひもの本数にパターンを適用した縦の残り数")
@@ -298,9 +299,9 @@ Partial Class ctrEditUpDown
         ' lbl水平残
         ' 
         lbl水平残.AutoSize = True
-        lbl水平残.Location = New System.Drawing.Point(216, 93)
+        lbl水平残.Location = New System.Drawing.Point(216, 88)
         lbl水平残.Name = "lbl水平残"
-        lbl水平残.Size = New System.Drawing.Size(54, 20)
+        lbl水平残.Size = New System.Drawing.Size(51, 19)
         lbl水平残.TabIndex = 4
         lbl水平残.Text = "水平残"
         ToolTip1.SetToolTip(lbl水平残, "ひもの本数にパターンを適用した横の残り数")
@@ -308,10 +309,10 @@ Partial Class ctrEditUpDown
         ' txt開始位置
         ' 
         txt開始位置.BorderStyle = Windows.Forms.BorderStyle.FixedSingle
-        txt開始位置.Location = New System.Drawing.Point(91, 123)
+        txt開始位置.Location = New System.Drawing.Point(91, 117)
         txt開始位置.Name = "txt開始位置"
         txt開始位置.ReadOnly = True
-        txt開始位置.Size = New System.Drawing.Size(52, 27)
+        txt開始位置.Size = New System.Drawing.Size(52, 26)
         txt開始位置.TabIndex = 2
         txt開始位置.Text = "左下"
         ToolTip1.SetToolTip(txt開始位置, "パターンの適用開始位置")
@@ -321,9 +322,9 @@ Partial Class ctrEditUpDown
         grp設定ファイル.Anchor = Windows.Forms.AnchorStyles.Top Or Windows.Forms.AnchorStyles.Right
         grp設定ファイル.Controls.Add(btn設定登録)
         grp設定ファイル.Controls.Add(btn設定呼出)
-        grp設定ファイル.Location = New System.Drawing.Point(500, 3)
+        grp設定ファイル.Location = New System.Drawing.Point(502, 3)
         grp設定ファイル.Name = "grp設定ファイル"
-        grp設定ファイル.Size = New System.Drawing.Size(291, 87)
+        grp設定ファイル.Size = New System.Drawing.Size(291, 83)
         grp設定ファイル.TabIndex = 0
         grp設定ファイル.TabStop = False
         grp設定ファイル.Text = "設定ファイル"
@@ -332,9 +333,9 @@ Partial Class ctrEditUpDown
         ' btn設定登録
         ' 
         btn設定登録.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Right
-        btn設定登録.Location = New System.Drawing.Point(164, 28)
+        btn設定登録.Location = New System.Drawing.Point(164, 27)
         btn設定登録.Name = "btn設定登録"
-        btn設定登録.Size = New System.Drawing.Size(111, 46)
+        btn設定登録.Size = New System.Drawing.Size(111, 44)
         btn設定登録.TabIndex = 1
         btn設定登録.Text = "設定登録(&X)"
         ToolTip1.SetToolTip(btn設定登録, "現パターンを上下図に登録します")
@@ -343,9 +344,9 @@ Partial Class ctrEditUpDown
         ' btn設定呼出
         ' 
         btn設定呼出.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Right
-        btn設定呼出.Location = New System.Drawing.Point(29, 28)
+        btn設定呼出.Location = New System.Drawing.Point(29, 27)
         btn設定呼出.Name = "btn設定呼出"
-        btn設定呼出.Size = New System.Drawing.Size(111, 46)
+        btn設定呼出.Size = New System.Drawing.Size(111, 44)
         btn設定呼出.TabIndex = 0
         btn設定呼出.Text = "設定呼出(&F)"
         ToolTip1.SetToolTip(btn設定呼出, "上下図に登録されたパターンを読み取ります")
@@ -354,9 +355,9 @@ Partial Class ctrEditUpDown
         ' btn右回転
         ' 
         btn右回転.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Left
-        btn右回転.Location = New System.Drawing.Point(472, 391)
+        btn右回転.Location = New System.Drawing.Point(472, 371)
         btn右回転.Name = "btn右回転"
-        btn右回転.Size = New System.Drawing.Size(111, 46)
+        btn右回転.Size = New System.Drawing.Size(111, 44)
         btn右回転.TabIndex = 26
         btn右回転.Text = "右回転(&R)"
         ToolTip1.SetToolTip(btn右回転, "パターンを右に90度回転します" & vbCrLf & "(正方形選択はその領域、以外は全体)")
@@ -364,28 +365,28 @@ Partial Class ctrEditUpDown
         ' 
         ' nud垂直に
         ' 
-        nud垂直に.Location = New System.Drawing.Point(280, 123)
+        nud垂直に.Location = New System.Drawing.Point(280, 117)
         nud垂直に.Maximum = New Decimal(New Integer() {99, 0, 0, 0})
         nud垂直に.Name = "nud垂直に"
-        nud垂直に.Size = New System.Drawing.Size(64, 27)
+        nud垂直に.Size = New System.Drawing.Size(64, 26)
         nud垂直に.TabIndex = 9
         ToolTip1.SetToolTip(nud垂直に, "垂直方向のサイズ")
         ' 
         ' nud水平に
         ' 
-        nud水平に.Location = New System.Drawing.Point(163, 123)
+        nud水平に.Location = New System.Drawing.Point(163, 117)
         nud水平に.Maximum = New Decimal(New Integer() {99, 0, 0, 0})
         nud水平に.Name = "nud水平に"
-        nud水平に.Size = New System.Drawing.Size(64, 27)
+        nud水平に.Size = New System.Drawing.Size(64, 26)
         nud水平に.TabIndex = 5
         ToolTip1.SetToolTip(nud水平に, "水平方向のサイズ")
         ' 
         ' btn上下交換
         ' 
         btn上下交換.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Left
-        btn上下交換.Location = New System.Drawing.Point(121, 391)
+        btn上下交換.Location = New System.Drawing.Point(121, 371)
         btn上下交換.Name = "btn上下交換"
-        btn上下交換.Size = New System.Drawing.Size(111, 46)
+        btn上下交換.Size = New System.Drawing.Size(111, 44)
         btn上下交換.TabIndex = 23
         btn上下交換.Text = "上下交換(&U)"
         ToolTip1.SetToolTip(btn上下交換, "パターンの上下(チェックの有無)を入れ替えます" & vbCrLf & "(矩形選択の場合はその領域、以外は全体)")
@@ -394,9 +395,9 @@ Partial Class ctrEditUpDown
         ' btnシフト
         ' 
         btnシフト.Anchor = Windows.Forms.AnchorStyles.Top Or Windows.Forms.AnchorStyles.Right
-        btnシフト.Location = New System.Drawing.Point(683, 303)
+        btnシフト.Location = New System.Drawing.Point(685, 288)
         btnシフト.Name = "btnシフト"
-        btnシフト.Size = New System.Drawing.Size(111, 46)
+        btnシフト.Size = New System.Drawing.Size(111, 44)
         btnシフト.TabIndex = 20
         btnシフト.Text = "シフト(&T)"
         ToolTip1.SetToolTip(btnシフト, "指定した方向に1行/1列移動します" & vbCrLf & "(全体が対象ですが、矩形選択の場合は選べます)")
@@ -405,9 +406,9 @@ Partial Class ctrEditUpDown
         ' btnクリア
         ' 
         btnクリア.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Left
-        btnクリア.Location = New System.Drawing.Point(4, 391)
+        btnクリア.Location = New System.Drawing.Point(4, 371)
         btnクリア.Name = "btnクリア"
-        btnクリア.Size = New System.Drawing.Size(111, 46)
+        btnクリア.Size = New System.Drawing.Size(111, 44)
         btnクリア.TabIndex = 22
         btnクリア.Text = "クリア(&C)"
         ToolTip1.SetToolTip(btnクリア, "パターンを初期状態に戻します" & vbCrLf & "もしくは全チェックをOFFします")
@@ -416,9 +417,9 @@ Partial Class ctrEditUpDown
         ' btn天地反転
         ' 
         btn天地反転.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Left
-        btn天地反転.Location = New System.Drawing.Point(355, 391)
+        btn天地反転.Location = New System.Drawing.Point(355, 371)
         btn天地反転.Name = "btn天地反転"
-        btn天地反転.Size = New System.Drawing.Size(111, 46)
+        btn天地反転.Size = New System.Drawing.Size(111, 44)
         btn天地反転.TabIndex = 25
         btn天地反転.Text = "天地反転(&H)"
         ToolTip1.SetToolTip(btn天地反転, "パターンの上下を入れ替えます" & vbCrLf & "(矩形選択の場合はその領域、以外は全体)")
@@ -427,9 +428,9 @@ Partial Class ctrEditUpDown
         ' btn左右反転
         ' 
         btn左右反転.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Left
-        btn左右反転.Location = New System.Drawing.Point(238, 391)
+        btn左右反転.Location = New System.Drawing.Point(238, 371)
         btn左右反転.Name = "btn左右反転"
-        btn左右反転.Size = New System.Drawing.Size(111, 46)
+        btn左右反転.Size = New System.Drawing.Size(111, 44)
         btn左右反転.TabIndex = 24
         btn左右反転.Text = "左右反転(&V)"
         ToolTip1.SetToolTip(btn左右反転, "パターンの左右を入れ替えます" & vbCrLf & "(矩形選択の場合はその領域、以外は全体)")
@@ -438,9 +439,9 @@ Partial Class ctrEditUpDown
         ' btnランダム
         ' 
         btnランダム.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Right
-        btnランダム.Location = New System.Drawing.Point(566, 391)
+        btnランダム.Location = New System.Drawing.Point(568, 371)
         btnランダム.Name = "btnランダム"
-        btnランダム.Size = New System.Drawing.Size(111, 46)
+        btnランダム.Size = New System.Drawing.Size(111, 44)
         btnランダム.TabIndex = 28
         btnランダム.Text = "ランダム(&M)"
         ToolTip1.SetToolTip(btnランダム, "ランダム値に入れ替えます")
@@ -449,73 +450,97 @@ Partial Class ctrEditUpDown
         ' btnサイズ変更
         ' 
         btnサイズ変更.AccessibleRole = Windows.Forms.AccessibleRole.None
-        btnサイズ変更.Location = New System.Drawing.Point(395, 104)
+        btnサイズ変更.Location = New System.Drawing.Point(395, 99)
         btnサイズ変更.Name = "btnサイズ変更"
-        btnサイズ変更.Size = New System.Drawing.Size(111, 46)
+        btnサイズ変更.Size = New System.Drawing.Size(111, 44)
         btnサイズ変更.TabIndex = 11
         btnサイズ変更.Text = "サイズ変更(&S)"
         ToolTip1.SetToolTip(btnサイズ変更, "水平・垂直の編集サイズを変更します")
         btnサイズ変更.UseVisualStyleBackColor = True
         ' 
+        ' btn側面確認
+        ' 
+        btn側面確認.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Right
+        btn側面確認.Location = New System.Drawing.Point(685, 322)
+        btn側面確認.Name = "btn側面確認"
+        btn側面確認.Size = New System.Drawing.Size(111, 44)
+        btn側面確認.TabIndex = 29
+        btn側面確認.Text = "側面確認(&P)"
+        ToolTip1.SetToolTip(btn側面確認, "側面の整合性をチェックします")
+        btn側面確認.UseVisualStyleBackColor = True
+        btn側面確認.Visible = False
+        ' 
+        ' btn前右to背左
+        ' 
+        btn前右to背左.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Right
+        btn前右to背左.Location = New System.Drawing.Point(685, 273)
+        btn前右to背左.Name = "btn前右to背左"
+        btn前右to背左.Size = New System.Drawing.Size(111, 44)
+        btn前右to背左.TabIndex = 30
+        btn前右to背左.Text = "前右to背左(&F)"
+        ToolTip1.SetToolTip(btn前右to背左, "前面・右面の編集状態を背面・左面に転記")
+        btn前右to背左.UseVisualStyleBackColor = True
+        btn前右to背左.Visible = False
+        ' 
         ' lbl上下のメモ
         ' 
         lbl上下のメモ.AutoSize = True
-        lbl上下のメモ.Location = New System.Drawing.Point(541, 93)
+        lbl上下のメモ.Location = New System.Drawing.Point(541, 88)
         lbl上下のメモ.Name = "lbl上下のメモ"
-        lbl上下のメモ.Size = New System.Drawing.Size(73, 20)
+        lbl上下のメモ.Size = New System.Drawing.Size(68, 19)
         lbl上下のメモ.TabIndex = 12
         lbl上下のメモ.Text = "上下のメモ"
         ' 
         ' txt上下のメモ
         ' 
         txt上下のメモ.Anchor = Windows.Forms.AnchorStyles.Top Or Windows.Forms.AnchorStyles.Left Or Windows.Forms.AnchorStyles.Right
-        txt上下のメモ.Location = New System.Drawing.Point(541, 120)
+        txt上下のメモ.Location = New System.Drawing.Point(541, 114)
         txt上下のメモ.Name = "txt上下のメモ"
-        txt上下のメモ.Size = New System.Drawing.Size(250, 27)
+        txt上下のメモ.Size = New System.Drawing.Size(252, 26)
         txt上下のメモ.TabIndex = 13
         ' 
         ' lbl本_垂直
         ' 
         lbl本_垂直.AutoSize = True
-        lbl本_垂直.Location = New System.Drawing.Point(360, 125)
+        lbl本_垂直.Location = New System.Drawing.Point(360, 119)
         lbl本_垂直.Name = "lbl本_垂直"
-        lbl本_垂直.Size = New System.Drawing.Size(24, 20)
+        lbl本_垂直.Size = New System.Drawing.Size(23, 19)
         lbl本_垂直.TabIndex = 10
         lbl本_垂直.Text = "本"
         ' 
         ' lbl垂直に
         ' 
         lbl垂直に.AutoSize = True
-        lbl垂直に.Location = New System.Drawing.Point(280, 93)
+        lbl垂直に.Location = New System.Drawing.Point(280, 88)
         lbl垂直に.Name = "lbl垂直に"
-        lbl垂直に.Size = New System.Drawing.Size(51, 20)
+        lbl垂直に.Size = New System.Drawing.Size(48, 19)
         lbl垂直に.TabIndex = 7
         lbl垂直に.Text = "垂直に"
         ' 
         ' lbl本_水平
         ' 
         lbl本_水平.AutoSize = True
-        lbl本_水平.Location = New System.Drawing.Point(236, 125)
+        lbl本_水平.Location = New System.Drawing.Point(236, 119)
         lbl本_水平.Name = "lbl本_水平"
-        lbl本_水平.Size = New System.Drawing.Size(24, 20)
+        lbl本_水平.Size = New System.Drawing.Size(23, 19)
         lbl本_水平.TabIndex = 6
         lbl本_水平.Text = "本"
         ' 
         ' lbl水平に
         ' 
         lbl水平に.AutoSize = True
-        lbl水平に.Location = New System.Drawing.Point(156, 93)
+        lbl水平に.Location = New System.Drawing.Point(156, 88)
         lbl水平に.Name = "lbl水平に"
-        lbl水平に.Size = New System.Drawing.Size(51, 20)
+        lbl水平に.Size = New System.Drawing.Size(48, 19)
         lbl水平に.TabIndex = 3
         lbl水平に.Text = "水平に"
         ' 
         ' lbl開始位置
         ' 
         lbl開始位置.AutoSize = True
-        lbl開始位置.Location = New System.Drawing.Point(11, 126)
+        lbl開始位置.Location = New System.Drawing.Point(11, 120)
         lbl開始位置.Name = "lbl開始位置"
-        lbl開始位置.Size = New System.Drawing.Size(76, 20)
+        lbl開始位置.Size = New System.Drawing.Size(72, 19)
         lbl開始位置.TabIndex = 1
         lbl開始位置.Text = "開始位置 :"
         ' 
@@ -531,11 +556,11 @@ Partial Class ctrEditUpDown
         dgvひも上下.Columns.AddRange(New Windows.Forms.DataGridViewColumn() {Index, CheckBox01, CheckBox02, CheckBox03, CheckBox04, CheckBox05, CheckBox06, CheckBox07, CheckBox08, CheckBox09, CheckBox10, CheckBox11, CheckBox12, CheckBox13, CheckBox14, CheckBox15, CheckBox16, CheckBox17, CheckBox18, CheckBox19, CheckBox20, CheckBox21, CheckBox22, CheckBox23, CheckBox24, CheckBox25, CheckBox26, CheckBox27, CheckBox28, CheckBox29, CheckBox30, CheckBox31, CheckBox32, CheckBox33, CheckBox34, CheckBox35, CheckBox36, CheckBox37, CheckBox38, CheckBox39, CheckBox40, CheckBox41, CheckBox42, CheckBox43, CheckBox44, CheckBox45, CheckBox46, CheckBox47, CheckBox48, CheckBox49, CheckBox50, CheckBox51, CheckBox52, CheckBox53, CheckBox54, CheckBox55, CheckBox56, CheckBox57, CheckBox58, CheckBox59, CheckBox60, CheckBox61, CheckBox62, CheckBox63, CheckBox64, CheckBox65, CheckBox66, CheckBox67, CheckBox68, CheckBox69, CheckBox70, CheckBox71, CheckBox72, CheckBox73, CheckBox74, CheckBox75, CheckBox76, CheckBox77, CheckBox78, CheckBox79, CheckBox80, CheckBox81, CheckBox82, CheckBox83, CheckBox84, CheckBox85, CheckBox86, CheckBox87, CheckBox88, CheckBox89, CheckBox90, CheckBox91, CheckBox92, CheckBox93, CheckBox94, CheckBox95, CheckBox96, CheckBox97, CheckBox98, CheckBox99})
         dgvひも上下.ContextMenuStrip = GridContextMenuStrip
         dgvひも上下.DataSource = BindingSourceひも上下
-        dgvひも上下.Location = New System.Drawing.Point(4, 156)
+        dgvひも上下.Location = New System.Drawing.Point(4, 148)
         dgvひも上下.Name = "dgvひも上下"
         dgvひも上下.RowHeadersWidth = 51
         dgvひも上下.RowTemplate.Height = 29
-        dgvひも上下.Size = New System.Drawing.Size(670, 229)
+        dgvひも上下.Size = New System.Drawing.Size(672, 218)
         dgvひも上下.TabIndex = 14
         ' 
         ' Index
@@ -1346,13 +1371,13 @@ Partial Class ctrEditUpDown
         GridContextMenuStrip.ImageScalingSize = New System.Drawing.Size(20, 20)
         GridContextMenuStrip.Items.AddRange(New Windows.Forms.ToolStripItem() {MenuItemCopy, MenuItemCut, MenuItemPaste, MenuItemDelete, ToolStripSeparator1, MenuItemRect, MenuItemSquare, MenuItemCenter, MenuItemSelectON, MenuItemSelectOFF, ToolStripSeparator4, MenuItemLeftDownMove, MenuItemDownMove, MenuItemRightDownMove, MenuItemLeftMove, MenuItemRightMove, MenuItemLeftUpMove, MenuItemUpMove, MenuItemRightUpMove, ToolStripSeparator5, MenuItemLeftDownExt, MenuItemDownExt, MenuItemRightDownExt, MenuItemLeftExt, MenuItemRightExt, MenuItemLeftUpExt, MenuItemUpExt, MenuItemRightUpExt, ToolStripSeparator2, MenuItemON, MenuItemOFF, MenuItemExchange, ToolStripSeparator3, MenuItemCancel})
         GridContextMenuStrip.Name = "ContextMenuStrip"
-        GridContextMenuStrip.Size = New System.Drawing.Size(296, 730)
+        GridContextMenuStrip.Size = New System.Drawing.Size(283, 730)
         ' 
         ' MenuItemCopy
         ' 
         MenuItemCopy.Name = "MenuItemCopy"
         MenuItemCopy.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.C
-        MenuItemCopy.Size = New System.Drawing.Size(295, 24)
+        MenuItemCopy.Size = New System.Drawing.Size(282, 24)
         MenuItemCopy.Text = "コピー(&C)"
         MenuItemCopy.ToolTipText = "選択した領域をクリップボードにコピーします"
         ' 
@@ -1360,7 +1385,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemCut.Name = "MenuItemCut"
         MenuItemCut.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.X
-        MenuItemCut.Size = New System.Drawing.Size(295, 24)
+        MenuItemCut.Size = New System.Drawing.Size(282, 24)
         MenuItemCut.Text = "切り取り(&T)"
         MenuItemCut.ToolTipText = "選択した領域をクリップボードにコピーし、領域をクリアします"
         ' 
@@ -1368,7 +1393,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemPaste.Name = "MenuItemPaste"
         MenuItemPaste.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.V
-        MenuItemPaste.Size = New System.Drawing.Size(295, 24)
+        MenuItemPaste.Size = New System.Drawing.Size(282, 24)
         MenuItemPaste.Text = "貼り付け(&P)"
         MenuItemPaste.ToolTipText = "クリップボードのデータを選択領域に貼り付けます"
         ' 
@@ -1376,20 +1401,20 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemDelete.Name = "MenuItemDelete"
         MenuItemDelete.ShortcutKeys = Windows.Forms.Keys.Delete
-        MenuItemDelete.Size = New System.Drawing.Size(295, 24)
+        MenuItemDelete.Size = New System.Drawing.Size(282, 24)
         MenuItemDelete.Text = "削除(&D)"
         MenuItemDelete.ToolTipText = "選択領域をクリアします"
         ' 
         ' ToolStripSeparator1
         ' 
         ToolStripSeparator1.Name = "ToolStripSeparator1"
-        ToolStripSeparator1.Size = New System.Drawing.Size(292, 6)
+        ToolStripSeparator1.Size = New System.Drawing.Size(279, 6)
         ' 
         ' MenuItemRect
         ' 
         MenuItemRect.Name = "MenuItemRect"
         MenuItemRect.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.R
-        MenuItemRect.Size = New System.Drawing.Size(295, 24)
+        MenuItemRect.Size = New System.Drawing.Size(282, 24)
         MenuItemRect.Text = "選択矩形化(&R)"
         MenuItemRect.ToolTipText = "選択したセルを含む矩形領域化します"
         ' 
@@ -1397,7 +1422,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemSquare.Name = "MenuItemSquare"
         MenuItemSquare.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.S
-        MenuItemSquare.Size = New System.Drawing.Size(295, 24)
+        MenuItemSquare.Size = New System.Drawing.Size(282, 24)
         MenuItemSquare.Text = "正方形化(&S)"
         MenuItemSquare.ToolTipText = "矩形領域に含まれる正方形を選択します"
         ' 
@@ -1405,7 +1430,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemCenter.Name = "MenuItemCenter"
         MenuItemCenter.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.M
-        MenuItemCenter.Size = New System.Drawing.Size(295, 24)
+        MenuItemCenter.Size = New System.Drawing.Size(282, 24)
         MenuItemCenter.Text = "中心を選択(&M)"
         MenuItemCenter.ToolTipText = "全体の中心セルを選択します(偶数は2点)"
         ' 
@@ -1413,7 +1438,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemSelectON.Name = "MenuItemSelectON"
         MenuItemSelectON.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad5
-        MenuItemSelectON.Size = New System.Drawing.Size(295, 24)
+        MenuItemSelectON.Size = New System.Drawing.Size(282, 24)
         MenuItemSelectON.Text = "ONを選択(&5)"
         MenuItemSelectON.ToolTipText = "チェックONのセルを全て選択します"
         ' 
@@ -1421,20 +1446,20 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemSelectOFF.Name = "MenuItemSelectOFF"
         MenuItemSelectOFF.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad0
-        MenuItemSelectOFF.Size = New System.Drawing.Size(295, 24)
+        MenuItemSelectOFF.Size = New System.Drawing.Size(282, 24)
         MenuItemSelectOFF.Text = "OFFを選択(&0)"
         MenuItemSelectOFF.ToolTipText = "チェックOFFのセルを全て選択します"
         ' 
         ' ToolStripSeparator4
         ' 
         ToolStripSeparator4.Name = "ToolStripSeparator4"
-        ToolStripSeparator4.Size = New System.Drawing.Size(292, 6)
+        ToolStripSeparator4.Size = New System.Drawing.Size(279, 6)
         ' 
         ' MenuItemLeftDownMove
         ' 
         MenuItemLeftDownMove.Name = "MenuItemLeftDownMove"
         MenuItemLeftDownMove.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad1
-        MenuItemLeftDownMove.Size = New System.Drawing.Size(295, 24)
+        MenuItemLeftDownMove.Size = New System.Drawing.Size(282, 24)
         MenuItemLeftDownMove.Text = "左下移動(&1)"
         MenuItemLeftDownMove.ToolTipText = "選択した領域を左下に移動します"
         ' 
@@ -1442,7 +1467,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemDownMove.Name = "MenuItemDownMove"
         MenuItemDownMove.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad2
-        MenuItemDownMove.Size = New System.Drawing.Size(295, 24)
+        MenuItemDownMove.Size = New System.Drawing.Size(282, 24)
         MenuItemDownMove.Text = "下　移動(&2)"
         MenuItemDownMove.ToolTipText = "選択した領域を下に移動します"
         ' 
@@ -1450,7 +1475,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemRightDownMove.Name = "MenuItemRightDownMove"
         MenuItemRightDownMove.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad3
-        MenuItemRightDownMove.Size = New System.Drawing.Size(295, 24)
+        MenuItemRightDownMove.Size = New System.Drawing.Size(282, 24)
         MenuItemRightDownMove.Text = "右下移動(&3)"
         MenuItemRightDownMove.ToolTipText = "選択した領域を右下に移動します"
         ' 
@@ -1458,7 +1483,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemLeftMove.Name = "MenuItemLeftMove"
         MenuItemLeftMove.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad4
-        MenuItemLeftMove.Size = New System.Drawing.Size(295, 24)
+        MenuItemLeftMove.Size = New System.Drawing.Size(282, 24)
         MenuItemLeftMove.Text = "左　移動(&4)"
         MenuItemLeftMove.ToolTipText = "選択した領域を左に移動します"
         ' 
@@ -1466,7 +1491,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemRightMove.Name = "MenuItemRightMove"
         MenuItemRightMove.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad6
-        MenuItemRightMove.Size = New System.Drawing.Size(295, 24)
+        MenuItemRightMove.Size = New System.Drawing.Size(282, 24)
         MenuItemRightMove.Text = "右　移動(&6)"
         MenuItemRightMove.ToolTipText = "選択した領域を右に移動します"
         ' 
@@ -1474,7 +1499,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemLeftUpMove.Name = "MenuItemLeftUpMove"
         MenuItemLeftUpMove.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad7
-        MenuItemLeftUpMove.Size = New System.Drawing.Size(295, 24)
+        MenuItemLeftUpMove.Size = New System.Drawing.Size(282, 24)
         MenuItemLeftUpMove.Text = "左上移動(&7)"
         MenuItemLeftUpMove.ToolTipText = "選択した領域を左上に移動します"
         ' 
@@ -1482,7 +1507,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemUpMove.Name = "MenuItemUpMove"
         MenuItemUpMove.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad8
-        MenuItemUpMove.Size = New System.Drawing.Size(295, 24)
+        MenuItemUpMove.Size = New System.Drawing.Size(282, 24)
         MenuItemUpMove.Text = "上　移動(&8)"
         MenuItemUpMove.ToolTipText = "選択した領域を上に移動します"
         ' 
@@ -1490,20 +1515,20 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemRightUpMove.Name = "MenuItemRightUpMove"
         MenuItemRightUpMove.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.NumPad9
-        MenuItemRightUpMove.Size = New System.Drawing.Size(295, 24)
+        MenuItemRightUpMove.Size = New System.Drawing.Size(282, 24)
         MenuItemRightUpMove.Text = "右上移動(&9)"
         MenuItemRightUpMove.ToolTipText = "選択した領域を右上に移動します"
         ' 
         ' ToolStripSeparator5
         ' 
         ToolStripSeparator5.Name = "ToolStripSeparator5"
-        ToolStripSeparator5.Size = New System.Drawing.Size(292, 6)
+        ToolStripSeparator5.Size = New System.Drawing.Size(279, 6)
         ' 
         ' MenuItemLeftDownExt
         ' 
         MenuItemLeftDownExt.Name = "MenuItemLeftDownExt"
         MenuItemLeftDownExt.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.NumPad1
-        MenuItemLeftDownExt.Size = New System.Drawing.Size(295, 24)
+        MenuItemLeftDownExt.Size = New System.Drawing.Size(282, 24)
         MenuItemLeftDownExt.Text = "左下拡張(&J)"
         MenuItemLeftDownExt.ToolTipText = "選択した領域を左下に拡張します"
         ' 
@@ -1511,7 +1536,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemDownExt.Name = "MenuItemDownExt"
         MenuItemDownExt.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.NumPad2
-        MenuItemDownExt.Size = New System.Drawing.Size(295, 24)
+        MenuItemDownExt.Size = New System.Drawing.Size(282, 24)
         MenuItemDownExt.Text = "下　拡張(&K)"
         MenuItemDownExt.ToolTipText = "選択した領域を下に拡張します"
         ' 
@@ -1519,7 +1544,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemRightDownExt.Name = "MenuItemRightDownExt"
         MenuItemRightDownExt.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.NumPad3
-        MenuItemRightDownExt.Size = New System.Drawing.Size(295, 24)
+        MenuItemRightDownExt.Size = New System.Drawing.Size(282, 24)
         MenuItemRightDownExt.Text = "右下拡張(&L)"
         MenuItemRightDownExt.ToolTipText = "選択した領域を右下に拡張します"
         ' 
@@ -1527,7 +1552,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemLeftExt.Name = "MenuItemLeftExt"
         MenuItemLeftExt.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.NumPad4
-        MenuItemLeftExt.Size = New System.Drawing.Size(295, 24)
+        MenuItemLeftExt.Size = New System.Drawing.Size(282, 24)
         MenuItemLeftExt.Text = "左　拡張(&U)"
         MenuItemLeftExt.ToolTipText = "選択した領域を左に拡張します"
         ' 
@@ -1535,7 +1560,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemRightExt.Name = "MenuItemRightExt"
         MenuItemRightExt.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.NumPad6
-        MenuItemRightExt.Size = New System.Drawing.Size(295, 24)
+        MenuItemRightExt.Size = New System.Drawing.Size(282, 24)
         MenuItemRightExt.Text = "右　拡張(&O)"
         MenuItemRightExt.ToolTipText = "選択した領域を右に拡張します"
         ' 
@@ -1543,7 +1568,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemLeftUpExt.Name = "MenuItemLeftUpExt"
         MenuItemLeftUpExt.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.NumPad7
-        MenuItemLeftUpExt.Size = New System.Drawing.Size(295, 24)
+        MenuItemLeftUpExt.Size = New System.Drawing.Size(282, 24)
         MenuItemLeftUpExt.Text = "左上拡張(&N)"
         MenuItemLeftUpExt.ToolTipText = "選択した領域を左上に拡張します"
         ' 
@@ -1551,7 +1576,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemUpExt.Name = "MenuItemUpExt"
         MenuItemUpExt.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.NumPad8
-        MenuItemUpExt.Size = New System.Drawing.Size(295, 24)
+        MenuItemUpExt.Size = New System.Drawing.Size(282, 24)
         MenuItemUpExt.Text = "上　拡張(&H)"
         MenuItemUpExt.ToolTipText = "選択した領域を上に拡張します"
         ' 
@@ -1559,20 +1584,20 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemRightUpExt.Name = "MenuItemRightUpExt"
         MenuItemRightUpExt.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.NumPad9
-        MenuItemRightUpExt.Size = New System.Drawing.Size(295, 24)
+        MenuItemRightUpExt.Size = New System.Drawing.Size(282, 24)
         MenuItemRightUpExt.Text = "右上拡張(&Y)"
         MenuItemRightUpExt.ToolTipText = "選択した領域を右上に拡張します"
         ' 
         ' ToolStripSeparator2
         ' 
         ToolStripSeparator2.Name = "ToolStripSeparator2"
-        ToolStripSeparator2.Size = New System.Drawing.Size(292, 6)
+        ToolStripSeparator2.Size = New System.Drawing.Size(279, 6)
         ' 
         ' MenuItemON
         ' 
         MenuItemON.Name = "MenuItemON"
         MenuItemON.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.A
-        MenuItemON.Size = New System.Drawing.Size(295, 24)
+        MenuItemON.Size = New System.Drawing.Size(282, 24)
         MenuItemON.Text = "選択をON(&A)"
         MenuItemON.ToolTipText = "選択された領域のチェックをONにします"
         ' 
@@ -1580,7 +1605,7 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemOFF.Name = "MenuItemOFF"
         MenuItemOFF.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.Z
-        MenuItemOFF.Size = New System.Drawing.Size(295, 24)
+        MenuItemOFF.Size = New System.Drawing.Size(282, 24)
         MenuItemOFF.Text = "選択をOFF(&Z)"
         MenuItemOFF.ToolTipText = "選択された領域のチェックをOFFにします"
         ' 
@@ -1588,19 +1613,19 @@ Partial Class ctrEditUpDown
         ' 
         MenuItemExchange.Name = "MenuItemExchange"
         MenuItemExchange.ShortcutKeys = Windows.Forms.Keys.Control Or Windows.Forms.Keys.Alt Or Windows.Forms.Keys.X
-        MenuItemExchange.Size = New System.Drawing.Size(295, 24)
+        MenuItemExchange.Size = New System.Drawing.Size(282, 24)
         MenuItemExchange.Text = "選択を入替(&X)"
         MenuItemExchange.ToolTipText = "選択された領域のチェックのONとOFFを入れ替えます"
         ' 
         ' ToolStripSeparator3
         ' 
         ToolStripSeparator3.Name = "ToolStripSeparator3"
-        ToolStripSeparator3.Size = New System.Drawing.Size(292, 6)
+        ToolStripSeparator3.Size = New System.Drawing.Size(279, 6)
         ' 
         ' MenuItemCancel
         ' 
         MenuItemCancel.Name = "MenuItemCancel"
-        MenuItemCancel.Size = New System.Drawing.Size(295, 24)
+        MenuItemCancel.Size = New System.Drawing.Size(282, 24)
         MenuItemCancel.Text = "キャンセル(Esc)"
         MenuItemCancel.ToolTipText = "メニューを閉じます"
         ' 
@@ -1613,6 +1638,7 @@ Partial Class ctrEditUpDown
         ' 
         Panel.AutoSize = True
         Panel.AutoSizeMode = Windows.Forms.AutoSizeMode.GrowAndShrink
+        Panel.Controls.Add(btn前右to背左)
         Panel.Controls.Add(btn側面確認)
         Panel.Controls.Add(grp設定ファイル)
         Panel.Controls.Add(dgvひも上下)
@@ -1646,29 +1672,17 @@ Partial Class ctrEditUpDown
         Panel.Enabled = False
         Panel.Location = New System.Drawing.Point(3, 3)
         Panel.Name = "Panel"
-        Panel.Size = New System.Drawing.Size(800, 440)
+        Panel.Size = New System.Drawing.Size(802, 418)
         Panel.TabIndex = 0
-        ' 
-        ' btn側面確認
-        ' 
-        btn側面確認.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Right
-        btn側面確認.Location = New System.Drawing.Point(683, 339)
-        btn側面確認.Name = "btn側面確認"
-        btn側面確認.Size = New System.Drawing.Size(111, 46)
-        btn側面確認.TabIndex = 29
-        btn側面確認.Text = "側面確認(&P)"
-        ToolTip1.SetToolTip(btn側面確認, "側面の整合性をチェックします")
-        btn側面確認.UseVisualStyleBackColor = True
-        btn側面確認.Visible = False
         ' 
         ' ctrEditUpDown
         ' 
-        AutoScaleDimensions = New System.Drawing.SizeF(8F, 20F)
+        AutoScaleDimensions = New System.Drawing.SizeF(8F, 19F)
         AutoScaleMode = Windows.Forms.AutoScaleMode.Font
         AutoSizeMode = Windows.Forms.AutoSizeMode.GrowAndShrink
         Controls.Add(Panel)
         Name = "ctrEditUpDown"
-        Size = New System.Drawing.Size(839, 436)
+        Size = New System.Drawing.Size(839, 414)
         grp設定ファイル.ResumeLayout(False)
         CType(nud垂直に, ComponentModel.ISupportInitialize).EndInit()
         CType(nud水平に, ComponentModel.ISupportInitialize).EndInit()
@@ -1851,4 +1865,5 @@ Partial Class ctrEditUpDown
     Friend WithEvents MenuItemSelectON As Windows.Forms.ToolStripMenuItem
     Friend WithEvents MenuItemSelectOFF As Windows.Forms.ToolStripMenuItem
     Friend WithEvents btn側面確認 As Windows.Forms.Button
+    Friend WithEvents btn前右to背左 As Windows.Forms.Button
 End Class

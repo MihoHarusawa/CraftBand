@@ -556,7 +556,7 @@ Public Class clsSquare45Bottom
 
 
     '「合わせる」上下生成
-    Function FitSizeUpDown(ByVal is横の辺 As Boolean, ByVal i垂直に As Integer, ByVal i底に As Integer) As clsUpDown
+    Function FitSizeUpDown(ByVal is横の辺 As Boolean, ByVal is縦ライン As Boolean, ByVal i垂直に As Integer, ByVal i底に As Integer) As clsUpDown
 
         Dim updown As New clsUpDown(clsUpDown.enumTargetFace.Bottom)
         updown.HorizontalCount = _i領域四角数
@@ -570,7 +570,7 @@ Public Class clsSquare45Bottom
                 Return Nothing
             End If
         Else
-            If Not fitSize(updown, is横の辺, i垂直に, i底に) Then
+            If Not fitSize(updown, is横の辺, is縦ライン, i垂直に, i底に) Then
                 Return Nothing
             End If
         End If
@@ -621,7 +621,7 @@ Public Class clsSquare45Bottom
     End Function
 
     'ON数値の指定がある場合
-    Private Function fitSize(ByVal updown As clsUpDown, ByVal is横の辺 As Boolean, ByVal i垂直に As Integer, ByVal i底に As Integer) As Boolean
+    Private Function fitSize(ByVal updown As clsUpDown, ByVal is横の辺 As Boolean, ByVal is縦ライン As Boolean, ByVal i垂直に As Integer, ByVal i底に As Integer) As Boolean
         If updown Is Nothing OrElse Not updown.IsValid(False) Then
             Return False
         End If
@@ -640,11 +640,39 @@ Public Class clsSquare45Bottom
             unit_vert.SetIsUp(1, y, is横の辺)
         Next
 
-        '横のパターン　※辺を開始点として上へ
-        Dim unit_horz As New clsUpDown(unit_vert)
-        unit_horz.RotateLeft()
-        unit_horz.Reverse()
 
+        '単位パターン(#124)
+        Dim unit_step As New clsUpDown(clsUpDown.enumTargetFace.Bottom, unit_vert.VerticalCount, unit_vert.VerticalCount)
+        '前面→右面のラインのずれ
+        Dim front_right As Integer = 0
+        If Not is縦ライン Then
+            '開始点からのライン(横網代)
+            'y=x方向に階段状
+            '　　　↑　
+            '　　↑・　 
+            '　↑・
+            '↑・
+            '●　　　　　　
+            For x = 1 To unit_vert.VerticalCount
+                For y = 1 To unit_vert.VerticalCount
+                    unit_step.SetIsUp(x, y, unit_vert.GetIsUp(1, -x + y + 1))
+                Next
+            Next
+        Else
+            '開始点からのライン(縦網代)
+            'y=-x方向に階段状
+            '　↑
+            '　・↑　　　　
+            '　　・↑　
+            '　　　・↑
+            '　　　　●　　　　　
+            For y = 1 To unit_vert.VerticalCount
+                For x = 1 To unit_vert.VerticalCount
+                    unit_step.SetIsUp(x, y, unit_vert.GetIsUp(1, x + y - 1))
+                Next
+            Next
+            front_right = (_i横の四角数 Mod (unit_vert.VerticalCount / 2)) * 2
+        End If
 
         '・→→→hidx_leup
         '↓(左上)　　　　　 y↑ 縦のパターン
@@ -654,7 +682,7 @@ Public Class clsSquare45Bottom
         '左上領域,右下領域
         For x As Integer = -_i高さ編集四角数 To _i横の四角数
             For y As Integer = 1 To _i横の四角数 + _i高さ編集四角数
-                If unit_vert.GetIsUp(1, y - x + 1) Then
+                If unit_step.GetIsUp(x, y) Then
                     Dim hidx_leup As Integer = x + _i高さ編集四角数
                     Dim vidx_leup As Integer = _i横の四角数 + _i高さ編集四角数 - y + 1
 
@@ -684,7 +712,7 @@ Public Class clsSquare45Bottom
         '右上領域,左下領域
         For y As Integer = -_i高さ編集四角数 To _i縦の四角数
             For x As Integer = 1 To _i縦の四角数 + _i高さ編集四角数
-                If unit_horz.GetIsUp(x - y + 1, 1) Then
+                If unit_step.GetIsDown(y, x + front_right) Then
                     Dim hidx_riup As Integer = _i横の四角数 + _i高さ編集四角数 + x
                     Dim vidx_riup As Integer = y + _i高さ編集四角数
 
@@ -707,6 +735,71 @@ Public Class clsSquare45Bottom
 
         Return True
     End Function
+
+    '前面・右面を背面・左面に反映する(#124)
+    Friend Function FrontRightToBackLeftSides(ByRef msg As String, ByVal updown As clsUpDown) As Boolean
+        If updown Is Nothing OrElse updown.HorizontalCount <> _i領域四角数 OrElse updown.VerticalCount <> _i領域四角数 OrElse
+            Not IsValid Then
+            '"チェック対象が正しく設定されていません。"
+            msg = My.Resources.ErrSquare45BottomNoTarget
+            Return False
+        End If
+
+        Dim changed As Integer = 0
+
+        '左上領域(前面)→右下領域(背面)
+        For x As Integer = -_i高さ編集四角数 To _i横の四角数
+            For y As Integer = 1 To _i横の四角数 + _i高さ編集四角数
+                Dim hidx_leup As Integer = x + _i高さ編集四角数
+                Dim vidx_leup As Integer = _i横の四角数 + _i高さ編集四角数 - y + 1
+                Dim isup As Boolean = updown.GetIsUp(hidx_leup, vidx_leup)
+
+                If isFitArea(hidx_leup, vidx_leup) Then
+                    Dim ca As center_area = isCenterArea(hidx_leup, vidx_leup)
+                    If ca = center_area.center_lower Then
+                        Continue For
+                    End If
+                    If ca = center_area.center_line Then
+                        Continue For
+                    End If
+                    '点対称位置(右下領域)
+                    If isup <> updown.GetIsUp(_i領域四角数 - hidx_leup + 1, _i領域四角数 - vidx_leup + 1) Then
+                        updown.SetReverse(_i領域四角数 - hidx_leup + 1, _i領域四角数 - vidx_leup + 1)
+                        changed += 1
+                    End If
+                End If
+            Next
+        Next
+
+        '右上領域(右面)→左下領域(左面)
+        For y As Integer = -_i高さ編集四角数 To _i縦の四角数
+            For x As Integer = 1 To _i縦の四角数 + _i高さ編集四角数
+                Dim hidx_riup As Integer = _i横の四角数 + _i高さ編集四角数 + x
+                Dim vidx_riup As Integer = y + _i高さ編集四角数
+                Dim isup As Boolean = updown.GetIsUp(hidx_riup, vidx_riup)
+
+                If isFitArea(hidx_riup, vidx_riup) Then
+                    Dim ca As center_area = isCenterArea(hidx_riup, vidx_riup)
+                    If ca = center_area.center_lower Then
+                        Continue For
+                    End If
+                    If ca = center_area.center_line Then
+                        Continue For
+                    End If
+                    '点対称位置(左下領域)
+                    If isup <> updown.GetIsUp(_i領域四角数 - hidx_riup + 1, _i領域四角数 - vidx_riup + 1) Then
+                        updown.SetReverse(_i領域四角数 - hidx_riup + 1, _i領域四角数 - vidx_riup + 1) '左下領域
+                        changed += 1
+                    End If
+                End If
+            Next
+        Next
+
+        '{0}箇所の背面・左面側の値を前面・右面側に合わせました。
+        msg = String.Format("{0}箇所の背面・左面側の値を前面・右面側に合わせました。", changed)
+        Return True
+    End Function
+
 
     '立ち上げた時に同じ位置になる2箇所
     Structure SSamePointPair

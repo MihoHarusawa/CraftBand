@@ -1138,8 +1138,8 @@ Class clsCalcSquare45
 
 #Region "ひも上下"
 
-    '横の辺.Checked, 垂直に.Value, i底に.Value, i開始高さ.Value
-    Function fitsizeひも上下(ByVal yoko As Boolean, ByVal sideup As Integer, ByVal botm As Integer, ByVal takasa As Integer) As clsUpDown
+    '横の辺.Checked, chk縦ライン.Checked(#124), 垂直に.Value, i底に.Value, i開始高さ.Value
+    Function fitsizeひも上下(ByVal yoko As Boolean, ByVal tate As Boolean, ByVal sideup As Integer, ByVal botm As Integer, ByVal takasa As Integer) As clsUpDown
 
         Dim square45bottom As New clsSquare45Bottom(_i横の四角数, _i縦の四角数, p_i高さの切上四角数, p_b高さ半四角)
         '開始高さ
@@ -1154,7 +1154,7 @@ Class clsCalcSquare45
             Return Nothing
         End If
 
-        Return square45bottom.FitSizeUpDown(yoko, sideup, botm)
+        Return square45bottom.FitSizeUpDown(yoko, tate, sideup, botm)
     End Function
 
 

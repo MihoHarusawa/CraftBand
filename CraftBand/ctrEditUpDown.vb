@@ -173,6 +173,7 @@ Public Class ctrEditUpDown
             If Panel.Enabled Then
                 dgvひも上下.Refresh()
                 btn側面確認.Visible = _clsSquare45Bottom.Is底位置表示
+                btn前右to背左.Visible = _clsSquare45Bottom.Is底位置表示
             End If
             Return ret
         End If
@@ -245,6 +246,7 @@ Public Class ctrEditUpDown
                 If IsSquare45 AndAlso _clsSquare45Bottom IsNot Nothing Then
                     _clsSquare45Bottom.SetEditCount(updown.HorizontalCount, updown.VerticalCount)
                     btn側面確認.Visible = _clsSquare45Bottom.Is底位置表示
+                    btn前右to背左.Visible = _clsSquare45Bottom.Is底位置表示
                 End If
 
                 'DataGridViewのカラム表示
@@ -601,7 +603,8 @@ Public Class ctrEditUpDown
         End If
     End Sub
 
-    'Squareの底編集時
+    '*Square45の底編集時
+    '側面ラインの整合性チェック
     Private Sub btn側面確認_Click(sender As Object, e As EventArgs) Handles btn側面確認.Click
         If Not IsSquare45 OrElse _clsSquare45Bottom Is Nothing OrElse Not _clsSquare45Bottom.Is底位置表示 Then
             Return
@@ -632,7 +635,24 @@ Public Class ctrEditUpDown
 
     End Sub
 
-
+    '前面右面を背面左面に転記する(#124)
+    Private Sub btn前右to背左_Click(sender As Object, e As EventArgs) Handles btn前右to背左.Click
+        If Not IsSquare45 OrElse _clsSquare45Bottom Is Nothing OrElse Not _clsSquare45Bottom.Is底位置表示 Then
+            Return
+        End If
+        '前面・右面の編集状態を背面・左面に転記します。よろしいですか？
+        'Dim msg As String = My.Resources.CalcUpDownSetResult
+        Dim msg As String = "前面・右面の編集状態を背面・左面に転記します。よろしいですか？"
+        If MessageBox.Show(msg, FormCaption, MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then
+            Dim updown As clsUpDown = _Calc.updownClone()
+            If _clsSquare45Bottom.FrontRightToBackLeftSides(msg, updown) Then
+                Replace(updown)
+                MessageBox.Show(msg, FormCaption, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Else
+                MessageBox.Show(msg, FormCaption, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            End If
+        End If
+    End Sub
 
 
     '選択状態を操作対象としてどう認識したか
@@ -2022,6 +2042,7 @@ Public Class ctrEditUpDown
             _DataGridSelection.ExtentSelection(1, -1)
         End If
     End Sub
+
 #End Region
 
 
