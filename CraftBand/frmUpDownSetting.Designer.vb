@@ -33,6 +33,8 @@ Partial Class frmUpDownSetting
         txtl垂直本数 = New Windows.Forms.TextBox()
         lblしてください = New Windows.Forms.Label()
         grp反映方法 = New Windows.Forms.GroupBox()
+        chk非選択領域 = New Windows.Forms.CheckBox()
+        chk選択領域 = New Windows.Forms.CheckBox()
         chk繰り返す = New Windows.Forms.CheckBox()
         chk入れ換え = New Windows.Forms.CheckBox()
         ToolTip1 = New System.Windows.Forms.ToolTip(components)
@@ -43,7 +45,7 @@ Partial Class frmUpDownSetting
         ' 
         btnキャンセル.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Right
         btnキャンセル.DialogResult = Windows.Forms.DialogResult.Cancel
-        btnキャンセル.Location = New System.Drawing.Point(433, 140)
+        btnキャンセル.Location = New System.Drawing.Point(500, 140)
         btnキャンセル.Name = "btnキャンセル"
         btnキャンセル.Size = New System.Drawing.Size(111, 44)
         btnキャンセル.TabIndex = 9
@@ -53,7 +55,7 @@ Partial Class frmUpDownSetting
         ' btnOK
         ' 
         btnOK.Anchor = Windows.Forms.AnchorStyles.Bottom Or Windows.Forms.AnchorStyles.Right
-        btnOK.Location = New System.Drawing.Point(316, 140)
+        btnOK.Location = New System.Drawing.Point(383, 140)
         btnOK.Name = "btnOK"
         btnOK.Size = New System.Drawing.Size(111, 44)
         btnOK.TabIndex = 8
@@ -65,7 +67,7 @@ Partial Class frmUpDownSetting
         cmb上下図名.FormattingEnabled = True
         cmb上下図名.Location = New System.Drawing.Point(117, 48)
         cmb上下図名.Name = "cmb上下図名"
-        cmb上下図名.Size = New System.Drawing.Size(427, 27)
+        cmb上下図名.Size = New System.Drawing.Size(494, 27)
         cmb上下図名.TabIndex = 2
         ' 
         ' lbl上下図名
@@ -124,21 +126,47 @@ Partial Class frmUpDownSetting
         ' 
         ' grp反映方法
         ' 
+        grp反映方法.Controls.Add(chk非選択領域)
+        grp反映方法.Controls.Add(chk選択領域)
         grp反映方法.Controls.Add(chk繰り返す)
         grp反映方法.Controls.Add(chk入れ換え)
         grp反映方法.Location = New System.Drawing.Point(14, 123)
         grp反映方法.Name = "grp反映方法"
-        grp反映方法.Size = New System.Drawing.Size(248, 61)
+        grp反映方法.Size = New System.Drawing.Size(183, 61)
         grp反映方法.TabIndex = 7
         grp反映方法.TabStop = False
         grp反映方法.Text = "反映方法"
         ToolTip1.SetToolTip(grp反映方法, "現在編集中のひも上下図への反映方法")
         ' 
+        ' chk非選択領域
+        ' 
+        chk非選択領域.AutoSize = True
+        chk非選択領域.Location = New System.Drawing.Point(259, 26)
+        chk非選択領域.Name = "chk非選択領域"
+        chk非選択領域.Size = New System.Drawing.Size(98, 23)
+        chk非選択領域.TabIndex = 3
+        chk非選択領域.Text = "非選択領域"
+        ToolTip1.SetToolTip(chk非選択領域, "選択されていない領域のみに対して適用")
+        chk非選択領域.UseVisualStyleBackColor = True
+        chk非選択領域.Visible = False
+        ' 
+        ' chk選択領域
+        ' 
+        chk選択領域.AutoSize = True
+        chk選択領域.Location = New System.Drawing.Point(174, 26)
+        chk選択領域.Name = "chk選択領域"
+        chk選択領域.Size = New System.Drawing.Size(84, 23)
+        chk選択領域.TabIndex = 2
+        chk選択領域.Text = "選択領域"
+        ToolTip1.SetToolTip(chk選択領域, "選択された領域のみに対して適用")
+        chk選択領域.UseVisualStyleBackColor = True
+        chk選択領域.Visible = False
+        ' 
         ' chk繰り返す
         ' 
         chk繰り返す.AutoSize = True
         chk繰り返す.Enabled = False
-        chk繰り返す.Location = New System.Drawing.Point(127, 26)
+        chk繰り返す.Location = New System.Drawing.Point(91, 26)
         chk繰り返す.Name = "chk繰り返す"
         chk繰り返す.Size = New System.Drawing.Size(77, 23)
         chk繰り返す.TabIndex = 1
@@ -151,7 +179,7 @@ Partial Class frmUpDownSetting
         chk入れ換え.AutoSize = True
         chk入れ換え.Checked = True
         chk入れ換え.CheckState = Windows.Forms.CheckState.Checked
-        chk入れ換え.Location = New System.Drawing.Point(16, 26)
+        chk入れ換え.Location = New System.Drawing.Point(6, 26)
         chk入れ換え.Name = "chk入れ換え"
         chk入れ換え.Size = New System.Drawing.Size(79, 23)
         chk入れ換え.TabIndex = 0
@@ -164,7 +192,7 @@ Partial Class frmUpDownSetting
         AcceptButton = btnキャンセル
         AutoScaleDimensions = New System.Drawing.SizeF(8F, 19F)
         AutoScaleMode = Windows.Forms.AutoScaleMode.Font
-        ClientSize = New System.Drawing.Size(556, 195)
+        ClientSize = New System.Drawing.Size(623, 195)
         Controls.Add(grp反映方法)
         Controls.Add(lblしてください)
         Controls.Add(txtl垂直本数)
@@ -201,4 +229,6 @@ Partial Class frmUpDownSetting
     Friend WithEvents chk繰り返す As Windows.Forms.CheckBox
     Friend WithEvents ToolTip1 As Windows.Forms.ToolTip
     Friend WithEvents chk入れ換え As Windows.Forms.CheckBox
+    Friend WithEvents chk非選択領域 As Windows.Forms.CheckBox
+    Friend WithEvents chk選択領域 As Windows.Forms.CheckBox
 End Class

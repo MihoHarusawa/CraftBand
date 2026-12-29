@@ -586,6 +586,14 @@ Public Class clsUpDown
         Return matrix_to_table()
     End Function
 
+    '更新した値をテーブルに反映する
+    Friend Function MatrixToTable() As Boolean
+        If CheckBoxTable Is Nothing Then
+            Return False
+        End If
+        Return matrix_to_table()
+    End Function
+
 #Region "チェック関連"
     'xの列はOKか？(全ON/全OFFはNG)
     Private Function check_x(ByVal x As Integer) As Boolean

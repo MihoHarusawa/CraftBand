@@ -1,6 +1,7 @@
 ﻿Imports System.Drawing
 Imports System.Windows.Forms
 Imports CraftBand.clsUpDown
+Imports CraftBand.Tables
 
 Public Class ctrEditUpDown
 
@@ -988,20 +989,56 @@ Public Class ctrEditUpDown
         updown_tmp.CheckBoxTable = BindingSourceひも上下.DataSource
         updown_tmp.Memo = txt上下のメモ.Text
 
+        '4セル以上選択されていれば、選択範囲のUpDownを保存しておく(#124)
+        Dim updown_save As clsUpDown = Nothing
+        Dim is_select_area As Boolean = False
+        If _DataGridSelection.GetDataGridSelected Then
+            If 4 < _DataGridSelection.CellSelectedCount Then '最小2×2
+                updown_save = updown_tmp.Clone(True) 'mtx_only
+                is_select_area = True
+            End If
+        End If
+
         Dim dlg As New frmUpDownSetting
         dlg.CurrentUpdown = updown_tmp
         dlg.IsLoadToCurrent = True
+        dlg.IsSelectAreaSelection = is_select_area
         If dlg.ShowDialog() <> DialogResult.OK Then
+            '選択範囲をそのまま戻す
+            _DataGridSelection.SetDataGridRangeSelected(CDataGridSelection.range_type.range_selected)
             Exit Sub
         End If
+        Dim nAreaSelection As Integer = dlg.IsSelectAreaSelection
 
-        setDataSourceUpDownNothing()
+        '4セル以上選択かつ選択(1)/非選択(2)指定
+        If is_select_area AndAlso (nAreaSelection = 1 Or nAreaSelection = 2) Then
+            For y As Integer = 1 To updown_save.VerticalCount
+                For x As Integer = 1 To updown_save.HorizontalCount
+                    Dim col As Integer = x '1 start
+                    Dim row As Integer = y - 1 '0 start
+                    If (_DataGridSelection._CellSelected(col, row) And (nAreaSelection = 2)) OrElse
+                        (Not _DataGridSelection._CellSelected(col, row) And (nAreaSelection = 1)) Then
+                        updown_tmp.SetIsUp(x, y, updown_save.GetIsUp(x, y))
+                    End If
+                Next
+            Next
+            updown_tmp.MatrixToTable()
+        Else
+            setDataSourceUpDownNothing()
+            is_select_area = False
+        End If
         txt上下のメモ.Text = updown_tmp.Memo
 
         'CheckBoxTableに結果が入っている
         Dim updown As clsUpDown = _Calc.updownサイズ変更(updown_tmp.HorizontalCount, updown_tmp.VerticalCount, True)
         '処理結果のUpDownを表示
         setDataSourceUpDownResult(sender, updown)
+
+        If is_select_area Then
+            '選択範囲を戻す
+            _DataGridSelection.SetDataGridRangeSelected(CDataGridSelection.range_type.range_selected)
+        End If
+
     End Sub
 
     Private Sub btn設定登録_Click(sender As Object, e As EventArgs) Handles btn設定登録.Click

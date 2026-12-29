@@ -8,6 +8,8 @@ Public Class frmUpDownSetting
     Public CurrentUpdown As clsUpDown = Nothing
     Public IsLoadToCurrent As Boolean = False
     Public IsSaveFromCurrent As Boolean = False
+    '#124
+    Public IsSelectAreaSelection As Integer = 0 '戻り値 0:なし 1:選択領域 2:非選択領域 3:両方
 
 
     Private Sub frmUpDownSetting_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -37,6 +39,12 @@ Public Class frmUpDownSetting
         '上下図名を選択してください。[OK]ボタンで現パターンに反映します。
         lblしてください.Text = My.Resources.UpDownReadInstruction
         Me.Text = My.Resources.UpDownRead
+
+        If IsSelectAreaSelection Then
+            grp反映方法.Size = New Drawing.Size(363, grp反映方法.Size.Height)
+            chk選択領域.Visible = True
+            chk非選択領域.Visible = True
+        End If
 
         Return True
     End Function
@@ -76,9 +84,23 @@ Public Class frmUpDownSetting
             If String.IsNullOrWhiteSpace(CurrentUpdown.Memo) Then
                 If String.IsNullOrWhiteSpace(memo) Then
                     CurrentUpdown.Memo = cmb上下図名.Text
+                ElseIf 0 <= memo.IndexOf(cmb上下図名.Text, StringComparison.OrdinalIgnoreCase) Then
+                    CurrentUpdown.Memo = memo  'あれば先を保持
                 Else
-                    CurrentUpdown.Memo = memo 'あれば先を保持
+                    memo = memo & ";" & cmb上下図名.Text '先のに連結
+                    Dim max_len As Integer = 200
+                    CurrentUpdown.Memo = If(max_len < memo.Length,
+                        "..." & memo.Substring(memo.Length - max_len), memo)
                 End If
+            End If
+
+            '選択と非選択領域の指定
+            IsSelectAreaSelection = 0
+            If chk選択領域.Checked Then
+                IsSelectAreaSelection = 1
+            End If
+            If chk非選択領域.Checked Then
+                IsSelectAreaSelection = IsSelectAreaSelection Or 2
             End If
 
         ElseIf IsSaveFromCurrent Then
@@ -133,6 +155,30 @@ Public Class frmUpDownSetting
     End Sub
 
     Private Sub chk入れ換え_CheckedChanged(sender As Object, e As EventArgs) Handles chk入れ換え.CheckedChanged
-        chk繰り返す.Enabled = Not chk入れ換え.Checked
+        If chk入れ換え.Checked Then
+            chk繰り返す.Enabled = False
+            chk繰り返す.Checked = False
+            chk選択領域.Enabled = False
+            chk非選択領域.Enabled = False
+        Else
+            chk繰り返す.Enabled = True
+        End If
     End Sub
+
+    Private Sub chk繰り返す_CheckedChanged(sender As Object, e As EventArgs) Handles chk繰り返す.CheckedChanged
+        chk選択領域.Enabled = IsSelectAreaSelection And chk繰り返す.Checked
+        chk非選択領域.Enabled = IsSelectAreaSelection And chk繰り返す.Checked
+    End Sub
+
+    Private Sub chk選択領域_CheckedChanged(sender As Object, e As EventArgs) Handles chk選択領域.CheckedChanged
+        If chk選択領域.Checked Then
+            chk非選択領域.Checked = False
+        End If
+    End Sub
+    Private Sub chk非選択領域_CheckedChanged(sender As Object, e As EventArgs) Handles chk非選択領域.CheckedChanged
+        If chk非選択領域.Checked Then
+            chk選択領域.Checked = False
+        End If
+    End Sub
+
 End Class
